@@ -6,216 +6,433 @@
 <title>Rudra Arora - Computer Science student, York University</title>
 <meta name="description" content="Third-year Computer Science student at York University. Backend, full-stack and machine learning. Java, Spring Boot, Python. Looking for a software or ML co-op.">
 <meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0b0d">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
 <style>
- 
+  :root {
+    --bg:        #0a0b0d;
+    --surface:   #111318;
+    --surface-2: #161920;
+    --border:    #23262d;
+    --border-soft: #1b1e24;
+    --text:      #d0d5db;
+    --text-hi:   #f4f6f8;
+    --muted:     #8b939c;   /* 6.1:1 on --bg, passes AA for small text */
+    --accent:    #4ade80;
+    --accent-dim:#2d7d4d;
+    --accent-2:  #38bdf8;
+    --warn:      #f59e0b;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    --radius: 14px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
 
   html {
     font-size: 18px;
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
+    /* Lets <details> animate open to its natural height (Chromium 129+).
+       Elsewhere it just opens instantly, which is fine. */
+    interpolate-size: allow-keywords;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
   }
 
   body {
-    max-width: 50rem;
-    margin: 0 auto;
-    padding: 3.5rem 2rem 5rem;
-    background: #0b0c0e;
-    color: #ccd1d7;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
     font-size: 1rem;
-    line-height: 1.72;
+    line-height: 1.7;
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
 
-  h1 {
-    font-size: 2.05rem;
-    line-height: 1.15;
-    font-weight: 700;
-    letter-spacing: -.022em;
-    color: #f4f6f8;
-    margin: 0 0 .3rem;
+  /* Soft glow behind the hero so the first screen isn't a flat black page. */
+  body::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 46rem;
+    background:
+      radial-gradient(38rem 22rem at 18% 8%, rgba(74, 222, 128, .10), transparent 70%),
+      radial-gradient(30rem 20rem at 85% 0%, rgba(56, 189, 248, .08), transparent 70%);
+    pointer-events: none;
+    z-index: 0;
   }
 
-  h2 {
-    font-size: 1.05rem;
-    font-weight: 700;
-    letter-spacing: .06em;
-    text-transform: uppercase;
-    color: #4ade80;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-    margin: 3.4rem 0 1.4rem;
-    padding-top: 1.7rem;
-    border-top: 1px solid #23262b;
-    scroll-margin-top: 5.5rem;
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 56rem;
+    margin: 0 auto;
+    padding: 0 2rem;
   }
 
-  h2::before {
-    content: "// ";
-    color: #2d7d4d;
+  /* ---------- reading progress + nav ---------- */
+
+  .progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    width: 100%;
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    z-index: 30;
   }
 
   .site-nav {
     position: sticky;
     top: 0;
-    z-index: 10;
+    z-index: 20;
+    background: rgba(10, 11, 13, .78);
+    -webkit-backdrop-filter: saturate(140%) blur(12px);
+            backdrop-filter: saturate(140%) blur(12px);
+    border-bottom: 1px solid var(--border-soft);
+  }
+
+  .site-nav .wrap {
     display: flex;
-    justify-content: flex-end;
-    flex-wrap: wrap;
-    gap: .3rem 1.2rem;
-    margin: -3.5rem 0 2.6rem;
-    padding: 1.1rem 0;
-    background: #0b0c0e;
-    border-bottom: 1px solid #23262b;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: .85rem;
+    padding-bottom: .85rem;
   }
 
-  .site-nav a {
-    color: #9aa2ab;
-    text-decoration: none;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-    font-size: .8rem;
-    letter-spacing: .04em;
-    text-transform: uppercase;
-  }
-
-  .site-nav a:hover,
-  .site-nav a:focus-visible { color: #4ade80; }
-
-  h3 {
-    font-size: 1.06rem;
+  .brand {
+    font-family: var(--mono);
     font-weight: 600;
-    color: #e9ecef;
-    margin: 0 0 .35rem;
+    font-size: .85rem;
+    color: var(--text-hi);
+    text-decoration: none;
+    white-space: nowrap;
   }
+  .brand span { color: var(--accent); }
+
+  .nav-links { display: flex; flex-wrap: wrap; gap: .2rem; }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: .8rem;
+    font-weight: 500;
+    padding: .35rem .7rem;
+    border-radius: 999px;
+    transition: color .2s, background-color .2s;
+  }
+
+  .nav-links a:hover,
+  .nav-links a:focus-visible { color: var(--text-hi); background: var(--surface-2); }
+  .nav-links a.is-active { color: var(--accent); background: rgba(74, 222, 128, .08); }
+
+  /* ---------- type ---------- */
+
+  h1, h2, h3 { color: var(--text-hi); }
+
+  h2 {
+    font-size: 1.85rem;
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    margin: 0 0 .5rem;
+  }
+
+  .eyebrow {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: .74rem;
+    font-weight: 500;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: .6rem;
+  }
+
+  .section-sub {
+    color: var(--muted);
+    margin: 0 0 2rem;
+    max-width: 38em;
+  }
+
+  section { padding: 4.5rem 0 1rem; scroll-margin-top: 3.5rem; }
+
+  h3 { font-size: 1.06rem; font-weight: 600; margin: 0 0 .35rem; }
 
   p { margin: 0 0 1.1rem; }
   p:last-child { margin-bottom: 0; }
 
-  /* Measure: unclassed <p> is the actual prose (About, write-ups) --
-     38em keeps lines in the ~65-75 character range that's comfortable to
-     read, instead of stretching to the full 50rem body width (~95
-     characters at this type size). Classed paragraphs (.lede, .p-meta,
-     .p-links, .meta) are short single lines or layout rows, not prose, so
-     they're left alone. */
-  p:not([class]), .hl li { max-width: 38em; }
+  /* Keep prose at ~65-75 characters per line. */
+  .prose p, .prose li, .hl li { max-width: 38em; }
 
-  strong { color: #edf0f2; font-weight: 600; }
+  strong { color: var(--text-hi); font-weight: 600; }
+  em { color: var(--text-hi); }
 
   a {
-    color: #4ade80;
+    color: var(--accent);
     text-decoration: underline;
     text-underline-offset: .18em;
     text-decoration-thickness: 1px;
-    text-decoration-color: #2d7d4d;
+    text-decoration-color: var(--accent-dim);
+  }
+  a:hover { text-decoration-color: var(--accent); }
+
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+  /* ---------- hero ---------- */
+
+  .hero { padding: 5.5rem 0 1.5rem; }
+
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    padding: .35rem .85rem .35rem .7rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: rgba(17, 19, 24, .7);
+    font-size: .8rem;
+    color: var(--text);
+    margin-bottom: 1.6rem;
   }
 
-  a:hover { text-decoration-color: #4ade80; }
+  .status .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, .6);
+    animation: pulse 2.4s infinite;
+  }
 
-  .meta {
-    font-size: .84rem;
-    line-height: 1.55;
-    color: #838b95;
-    font-weight: 400;
+  @keyframes pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(74, 222, 128, .55); }
+    70%  { box-shadow: 0 0 0 8px rgba(74, 222, 128, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+  }
+
+  h1 {
+    font-size: clamp(2.4rem, 6vw, 3.6rem);
+    line-height: 1.05;
+    font-weight: 800;
+    letter-spacing: -.035em;
+    margin: 0 0 1rem;
+  }
+
+  .grad {
+    background: linear-gradient(100deg, var(--accent) 10%, var(--accent-2) 90%);
+    -webkit-background-clip: text;
+            background-clip: text;
+    color: transparent;
   }
 
   .lede {
-    font-size: 1.06rem;
-    color: #8d959e;
+    font-size: 1.2rem;
+    line-height: 1.55;
+    color: var(--text);
+    max-width: 32em;
     margin: 0 0 2rem;
-    font-weight: 400;
   }
+  .lede strong { color: var(--text-hi); }
+
+  .cta-row { display: flex; flex-wrap: wrap; gap: .7rem; margin-bottom: 3rem; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .7rem 1.2rem;
+    border-radius: 10px;
+    font-size: .9rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    color: var(--text-hi);
+    background: var(--surface);
+    transition: transform .15s, border-color .2s, background-color .2s;
+  }
+  .btn:hover { transform: translateY(-1px); border-color: #353a43; background: var(--surface-2); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #062312; }
+  .btn.primary:hover { background: #6ee7a0; border-color: #6ee7a0; }
+  .btn svg { width: 16px; height: 16px; flex: none; }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .stat { background: var(--surface); padding: 1.1rem 1.2rem; }
+  .stat b {
+    display: block;
+    font-size: 1.6rem;
+    line-height: 1.1;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    color: var(--text-hi);
+    font-variant-numeric: tabular-nums;
+  }
+  .stat span { display: block; font-size: .78rem; line-height: 1.4; color: var(--muted); margin-top: .35rem; }
+
+  /* ---------- about ---------- */
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .focus-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; }
+
+  .focus-list li {
+    background: var(--surface);
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+    padding: .9rem 1rem;
+    font-size: .9rem;
+    line-height: 1.5;
+  }
+  .focus-list li b { display: block; color: var(--text-hi); font-weight: 600; margin-bottom: .15rem; }
+
+  /* ---------- project cards ---------- */
 
   .card {
-    padding: 2rem 0 2.1rem;
-    border-bottom: 1px solid #1c1f24;
+    position: relative;
+    background: linear-gradient(180deg, var(--surface) 0%, rgba(17, 19, 24, .6) 100%);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius);
+    padding: 2rem 2rem 1.6rem;
+    margin-bottom: 1.6rem;
+    transition: border-color .25s;
   }
+  .card:hover { border-color: var(--border); }
 
-  .card:first-of-type { border-top: 1px solid #1c1f24; }
+  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: .4rem; }
+
+  .p-tag {
+    flex: none;
+    font-family: var(--mono);
+    font-size: .7rem;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: .2rem .6rem;
+    white-space: nowrap;
+  }
+  .p-tag.featured { color: var(--accent); border-color: rgba(74, 222, 128, .35); background: rgba(74, 222, 128, .06); }
 
   .p-name {
-    display: block;
-    font-size: 1.25rem;
+    font-size: 1.45rem;
     font-weight: 700;
-    color: #f4f6f8;
-    line-height: 1.3;
-    margin: 0 0 .3rem;
-  }
-
-  .p-one {
-    display: block;
-    font-size: .97rem;
-    color: #aeb5bd;
+    letter-spacing: -.015em;
+    line-height: 1.25;
     margin: 0;
   }
 
-  .hl {
-    list-style: none;
-    margin: 1.25rem 0 1.2rem;
-    padding: 0;
+  .p-one { font-size: 1.02rem; color: #b4bbc3; margin: 0 0 1.4rem; max-width: 38em; }
+
+  /* The three numbers a skimmer should walk away with. */
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: .8rem;
+    margin: 0 0 1.5rem;
   }
+
+  .kpi {
+    border-left: 2px solid var(--accent);
+    padding: .15rem 0 .15rem .85rem;
+  }
+  .kpi.warn { border-left-color: var(--warn); }
+  .kpi b {
+    display: block;
+    font-size: 1.35rem;
+    line-height: 1.15;
+    font-weight: 700;
+    color: var(--text-hi);
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi span { display: block; font-size: .78rem; line-height: 1.4; color: var(--muted); margin-top: .2rem; }
+
+  .hl { list-style: none; margin: 1.5rem 0 1.4rem; padding: 0; }
 
   .hl li {
     position: relative;
-    padding-left: 1.3rem;
-    margin-bottom: .75rem;
+    padding-left: 1.5rem;
+    margin-bottom: .85rem;
   }
-
   .hl li:last-child { margin-bottom: 0; }
 
   .hl li::before {
-    content: "\25B8";
+    content: "";
     position: absolute;
     left: 0;
-    color: #4ade80;
+    top: .62em;
+    width: .55rem;
+    height: .55rem;
+    border-radius: 2px;
+    background: var(--accent);
+    transform: rotate(45deg);
+    opacity: .85;
   }
 
-  .hl strong { color: #f4f6f8; }
-
-  .p-meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: .4rem;
-    margin: 0 0 1.1rem;
-  }
-
-  .p-links {
-    margin: 1.1rem 0 0;
-    font-size: .92rem;
-  }
+  .p-meta { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 1.3rem; }
 
   .chip {
     display: inline-flex;
     align-items: center;
-    padding: .2rem .6rem;
-    border: 1px solid #23262b;
+    padding: .18rem .6rem;
+    border: 1px solid var(--border);
     border-radius: 999px;
-    background: #101216;
-    color: #9aa2ab;
-    font-size: .76rem;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    background: var(--bg);
+    color: #a3abb4;
+    font-size: .74rem;
+    font-family: var(--mono);
     line-height: 1.5;
     white-space: nowrap;
   }
 
-  .p-body {
-    padding: .25rem 0 1.6rem;
+  .card-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .8rem;
+    border-top: 1px solid var(--border-soft);
+    padding-top: 1.1rem;
+    margin-top: .2rem;
   }
 
-  .p-body p { margin-bottom: .95rem; }
+  .p-links a { font-size: .88rem; font-weight: 500; }
+  .p-links { margin: 0; }
 
-  .p-body img {
-    width: 100%;
-    height: auto;
-    display: block;
-    border-radius: 6px;
-    border: 1px solid #23262b;
-    margin: 1rem 0 1.2rem;
-  }
+  /* An open story takes the full row; the GitHub link drops below it. */
+  .card-foot .story[open] { flex: 1 1 100%; }
+  .card-foot .story[open] ~ .p-links { margin-left: auto; }
 
-  .demo {
-    margin: 1.3rem 0 0;
-  }
+  /* ---------- media ---------- */
+
+  figure { margin: 1.4rem 0 1.2rem; }
+  figure svg { width: 100%; height: auto; display: block; }
+
+  .demo { margin: 0 0 1.4rem; }
 
   /* Poster is 1280x794; reserving the ratio stops the page jumping when it loads. */
   .demo video {
@@ -223,27 +440,119 @@
     height: auto;
     aspect-ratio: 1280 / 794;
     display: block;
-    border-radius: 6px;
-    border: 1px solid #23262b;
+    border-radius: 10px;
+    border: 1px solid var(--border);
     background: #0c0e11;
     object-fit: cover;
+    box-shadow: 0 20px 50px -25px rgba(0, 0, 0, .8);
   }
 
-    figure { margin: 1.4rem 0 1.2rem; }
-  figure svg { width: 100%; height: auto; display: block; }
+  .chart-panel {
+    background: var(--bg);
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+    padding: 1.1rem 1.1rem .9rem;
+  }
 
   figcaption {
-    font-size: .84rem;
+    font-size: .82rem;
     line-height: 1.55;
-    color: #838b95;
-    margin-top: .6rem;
+    color: var(--muted);
+    margin-top: .7rem;
   }
 
+  /* ---------- "read the full story" ---------- */
+
+  .story { margin: 0; }
+
+  .story > summary {
+    list-style: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    padding: .55rem 1rem;
+    border-radius: 10px;
+    border: 1px solid rgba(74, 222, 128, .35);
+    background: rgba(74, 222, 128, .06);
+    color: var(--accent);
+    font-size: .88rem;
+    font-weight: 600;
+    transition: background-color .2s, border-color .2s;
+    user-select: none;
+  }
+  .story > summary::-webkit-details-marker { display: none; }
+  .story > summary::marker { content: ""; }
+  .story > summary:hover { background: rgba(74, 222, 128, .12); border-color: rgba(74, 222, 128, .55); }
+
+  .story > summary .chev { width: 14px; height: 14px; transition: transform .25s; }
+  .story[open] > summary .chev { transform: rotate(180deg); }
+
+  .story > summary .when-open { display: none; }
+  .story[open] > summary .when-open { display: inline; }
+  .story[open] > summary .when-closed { display: none; }
+
+  .story > summary .rt { font-weight: 400; color: var(--muted); font-size: .8rem; }
+
+  /* Smooth open/close where supported; instant elsewhere. */
+  .story::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition: block-size .4s ease, content-visibility .4s allow-discrete;
+  }
+  .story[open]::details-content { block-size: auto; }
+
+  .story-body {
+    margin-top: 1.4rem;
+    padding: 1.6rem 1.6rem 1.4rem;
+    border-radius: 12px;
+    background: var(--bg);
+    border: 1px solid var(--border-soft);
+  }
+
+  .story-body h4 {
+    font-size: .95rem;
+    font-weight: 600;
+    color: var(--text-hi);
+    margin: 1.8rem 0 .6rem;
+  }
+  .story-body h4:first-child { margin-top: 0; }
+
+  .story-body p { margin-bottom: 1rem; }
+
+  /* Problem → fix callout inside a story. */
+  .callout {
+    border-left: 3px solid var(--warn);
+    background: rgba(245, 158, 11, .06);
+    border-radius: 0 8px 8px 0;
+    padding: .8rem 1rem;
+    margin: 1.2rem 0;
+    font-size: .93rem;
+    max-width: 40em;
+  }
+  .callout.ok { border-left-color: var(--accent); background: rgba(74, 222, 128, .05); }
+
+  .collapse-bottom {
+    display: inline-flex;
+    margin-top: 1.2rem;
+    font-size: .82rem;
+    color: var(--muted);
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: .4rem .8rem;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .collapse-bottom:hover { color: var(--text-hi); border-color: #353a43; }
+
+  /* ---------- data tables (nested details) ---------- */
+
   .run-log {
-    margin: 0 0 1.3rem;
-    border: 1px solid #23262b;
-    border-radius: 4px;
-    background: #101216;
+    margin: 1.2rem 0 1.3rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
   }
 
   .run-log > summary {
@@ -253,945 +562,947 @@
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding: .75rem .9rem;
-    font-size: .84rem;
-    color: #9aa2ab;
+    padding: .75rem 1rem;
+    font-size: .86rem;
+    font-weight: 500;
+    color: var(--text);
   }
-
   .run-log > summary::-webkit-details-marker { display: none; }
   .run-log > summary::marker { content: ""; }
-  .run-log > summary:hover { color: #4ade80; }
+  .run-log > summary:hover { color: var(--accent); }
 
   .run-log > summary::after {
     content: "Show";
     flex: none;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-    font-size: .7rem;
-    letter-spacing: .04em;
+    font-family: var(--mono);
+    font-size: .68rem;
+    letter-spacing: .05em;
     text-transform: uppercase;
-    color: #838b95;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: .1rem .45rem;
   }
-
   .run-log[open] > summary::after { content: "Hide"; }
 
-  .run-log-body {
-    padding: .2rem .9rem 1rem;
-    border-top: 1px solid #23262b;
-  }
+  .run-log-body { padding: .2rem 1rem 1rem; border-top: 1px solid var(--border); }
 
   .rt-label {
-    font-size: .74rem;
-    letter-spacing: .04em;
+    font-size: .72rem;
+    letter-spacing: .05em;
     text-transform: uppercase;
-    color: #7b838d;
+    color: var(--muted);
     margin: 1.1rem 0 .5rem;
   }
-
   .rt-label:first-child { margin-top: .9rem; }
 
-  /* On a narrow viewport these tables scroll horizontally, but with no
-     scrollbar visible (mobile browsers auto-hide it) there was nothing
-     telling anyone that -- text just looked cut off mid-word. A right-edge
-     fade only appears once app.js has confirmed there's actually more to
-     scroll to (.is-scrollable), so a table that already fits gets no fade
-     at all. */
+  /* Narrow screens scroll these horizontally with no visible scrollbar, so a
+     right-edge fade appears only once the script confirms there's more to see. */
   .run-table-wrap { overflow-x: auto; position: relative; }
-
   .run-table-wrap.is-scrollable {
     -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
             mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
   }
 
-  .scroll-hint {
-    font-size: .74rem;
-    color: #838b95;
-    text-align: right;
-    margin: -.6rem 0 .5rem;
-  }
+  .scroll-hint { font-size: .72rem; color: var(--muted); text-align: right; margin: -.6rem 0 .5rem; }
 
-  .run-table {
-    width: 100%;
-    min-width: 26rem;
-    border-collapse: collapse;
-    font-size: .84rem;
-  }
+  .run-table { width: 100%; min-width: 26rem; border-collapse: collapse; font-size: .84rem; }
 
   .run-table th {
     text-align: left;
-    font-size: .7rem;
-    letter-spacing: .04em;
+    font-size: .68rem;
+    letter-spacing: .05em;
     text-transform: uppercase;
     font-weight: 600;
-    color: #7b838d;
+    color: var(--muted);
     padding: 0 .5rem .4rem 0;
-    border-bottom: 1px solid #23262b;
+    border-bottom: 1px solid var(--border);
   }
-
-  .run-table th:last-child,
-  .run-table td.acc { text-align: right; padding-right: 0; }
+  .run-table th:last-child, .run-table td.acc { text-align: right; padding-right: 0; }
 
   .run-table td {
     padding: .5rem .5rem .5rem 0;
-    border-bottom: 1px solid #1c1f24;
-    color: #ccd1d7;
+    border-bottom: 1px solid var(--border-soft);
+    color: var(--text);
     vertical-align: top;
   }
-
   .run-table tr:last-child td { border-bottom: none; }
 
-  .run-table td.acc {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-    font-size: .8rem;
-    color: #e2e6ea;
-    white-space: nowrap;
-  }
-
+  .run-table td.acc { font-family: var(--mono); font-size: .8rem; color: #e2e6ea; white-space: nowrap; }
   .run-table tr.flag td { color: #cbb676; }
-  .run-table tr.flag td.acc { color: #f59e0b; }
+  .run-table tr.flag td.acc { color: var(--warn); }
+  .run-table tr.final td { color: var(--text-hi); font-weight: 600; }
+  .run-table tr.final td.acc { color: var(--accent); }
 
-  .run-table tr.final td { color: #f4f6f8; font-weight: 600; }
-  .run-table tr.final td.acc { color: #4ade80; }
+  /* ---------- svg chart classes ---------- */
 
-  .c-grid { stroke: #23262b; stroke-width: 1; }
-  .c-lbl  { fill: #ccd1d7; font-size: 12.5px; }
-  .c-lbl-leak { fill: #f59e0b; font-size: 10.5px; }
-  .c-ax   { fill: #838b95; font-size: 11px; }
-  .c-val  { fill: #f4f6f8; font-size: 12.5px; font-weight: 600; }
-  .c-val-leak { fill: #f59e0b; font-size: 12.5px; font-weight: 600; }
-
-  .trend-line { fill: none; stroke: #4ade80; stroke-width: 2; stroke-linejoin: round; }
-
-  .mono-inline { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-                 font-size: .92em; color: #f4f6f8; }
-  .bar-ok   { fill: #4ade80; }
-  .bar-bad  { fill: #f59e0b; }
+  .c-grid { stroke: var(--border); stroke-width: 1; }
+  .c-lbl  { fill: var(--text); font-size: 12.5px; font-family: var(--sans); }
+  .c-lbl-leak { fill: var(--warn); font-size: 10.5px; font-family: var(--sans); }
+  .c-ax   { fill: var(--muted); font-size: 11px; font-family: var(--sans); }
+  .c-val  { fill: var(--text-hi); font-size: 12.5px; font-weight: 600; font-family: var(--sans); }
+  .c-val-leak { fill: var(--warn); font-size: 12.5px; font-weight: 600; font-family: var(--sans); }
+  .trend-line { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+  .mono-inline { font-family: var(--mono); font-size: .88em; color: var(--text-hi); }
+  .bar-ok   { fill: var(--accent); }
+  .bar-bad  { fill: var(--warn); }
   .bar-gap  { fill: #2a2d33; }
-  .bar-lbl  { fill: #ccd1d7; font-size: 12.5px; }
-  /* #6f7781 measured at 4.32:1 on this background -- below the 4.5:1 AA
-     floor for text this size, and this specific text is the sentence that
-     explains what the diagram is showing, so it needs to actually be
-     legible. #838b95 (already used for .meta/.p-one) reaches 5.68:1. */
-  .bar-note { fill: #838b95; font-size: 11px; }
-  .q-real   { fill: #4ade80; }
-  .q-missing{ fill: none; stroke: #f59e0b; stroke-width: 1.5; stroke-dasharray: 4 3; }
-  .stem-leak { stroke: #f59e0b; stroke-width: 2; stroke-dasharray: 4 3; }
-
+  .bar-lbl  { fill: #0b0c0e; font-size: 12.5px; font-weight: 600; font-family: var(--sans); }
+  .bar-lbl.on-dark { fill: var(--text); font-weight: 500; }
+  .bar-note { fill: var(--muted); font-size: 11px; font-family: var(--sans); }
+  .q-real   { fill: var(--accent); }
+  .q-missing{ fill: none; stroke: var(--warn); stroke-width: 1.5; stroke-dasharray: 4 3; }
+  .stem-leak { stroke: var(--warn); stroke-width: 2; stroke-dasharray: 4 3; }
   .dot-ref { fill: #34383e; }
   .dot-v1  { fill: #2f6b45; }
-  .dot-v2  { fill: #4ade80; }
-  .dot-v3  { fill: #4ade80; }
-  .dot-leak { fill: #0b0c0e; stroke: #f59e0b; stroke-width: 2; }
+  .dot-v2  { fill: var(--accent); }
+  .dot-v3  { fill: var(--accent); }
+  .dot-leak { fill: var(--bg); stroke: var(--warn); stroke-width: 2; }
 
-    .sk-group { margin-bottom: 1.9rem; }
+  /* ---------- skills ---------- */
+
+  .sk-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+
+  .sk-group {
+    background: var(--surface);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius);
+    padding: 1.2rem 1.3rem 1.1rem;
+  }
 
   .sk-group h3 {
-    font-size: .88rem;
-    font-weight: 600;
-    letter-spacing: .05em;
+    font-family: var(--mono);
+    font-size: .74rem;
+    font-weight: 500;
+    letter-spacing: .07em;
     text-transform: uppercase;
-    color: #8d959e;
-    margin: 0 0 .7rem;
-    padding-bottom: .5rem;
-    border-bottom: 1px solid #1c1f24;
+    color: var(--accent);
+    margin: 0 0 .8rem;
   }
 
-  .sk-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.25rem;
-    padding: .16rem 0;
-  }
-
-  .sk-name { font-size: .95rem; color: #ccd1d7; }
+  .sk-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .2rem 0; }
+  .sk-name { font-size: .9rem; color: var(--text); }
 
   .meter {
     position: relative;
     flex: none;
-    width: 72px;
-    height: 13px;
-    background-image: repeating-linear-gradient(90deg, #23262b 0 9px, transparent 9px 12px);
+    width: 60px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--border);
+    overflow: hidden;
   }
+  .meter i { position: absolute; left: 0; top: 0; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+  .l3 { width: 100%; }
+  .l2 { width: 66%; }
+  .l1 { width: 33%; }
 
-  .meter i {
-    position: absolute;
-    left: 0;
-    top: 0;
-    height: 100%;
-    background-image: repeating-linear-gradient(90deg, #4ade80 0 9px, transparent 9px 12px);
-  }
+  .legend { display: flex; flex-wrap: wrap; gap: 1.3rem; font-size: .8rem; color: var(--muted); margin-top: 1.2rem; }
+  .legend span { display: flex; align-items: center; gap: .5rem; }
+  .legend .meter { width: 36px; }
 
-  .l3 { width: 72px; }
-  .l2 { width: 48px; }
-  .l1 { width: 24px; }
+  /* ---------- experience ---------- */
 
-  .legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.3rem;
-    font-size: .82rem;
-    color: #838b95;
-    margin-top: 1.3rem;
-  }
-
-  .legend span { display: flex; align-items: center; gap: .45rem; }
-
-  .key {
-    flex: none;
-    width: 33px;
-    height: 11px;
-    background-image: repeating-linear-gradient(90deg, #4ade80 0 9px, transparent 9px 12px);
-  }
-
-  .key.k2 { width: 21px; }
-  .key.k1 { width: 9px; }
-
-    .timeline {
-    position: relative;
-    padding-left: 28px;
-  }
+  .timeline { position: relative; padding-left: 30px; }
 
   .timeline::before {
     content: "";
     position: absolute;
-    left: 5px;
-    top: 9px;
-    bottom: 10px;
+    left: 6px; top: 10px; bottom: 10px;
     width: 2px;
-    background: #23262b;
+    background: linear-gradient(180deg, var(--accent), var(--border) 60%);
   }
 
-  .tl-item { position: relative; margin-bottom: 2.3rem; }
+  .tl-item { position: relative; margin-bottom: 2.2rem; }
   .tl-item:last-child { margin-bottom: 0; }
 
   .tl-item::before {
     content: "";
     position: absolute;
-    left: -28px;
-    top: 9px;
-    width: 8px;
-    height: 8px;
+    left: -30px; top: 8px;
+    width: 10px; height: 10px;
     border-radius: 50%;
-    background: #0b0c0e;
-    border: 2px solid #4ade80;
+    background: var(--bg);
+    border: 2px solid var(--accent);
   }
 
-  .tl-org {
-    font-size: .95rem;
-    color: #aeb5bd;
-    margin: 0;
-  }
+  .tl-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .2rem 1rem; }
+  .tl-org  { font-size: .92rem; color: #b4bbc3; margin: 0 0 .6rem; }
+  .tl-when { font-family: var(--mono); font-size: .74rem; color: var(--muted); white-space: nowrap; }
 
-  .tl-when {
-    font-size: .84rem;
-    color: #7b838d;
-    margin: 0 0 .7rem;
-  }
+  .tl-item ul { margin: 0; padding-left: 1.1rem; }
+  .tl-item li { margin-bottom: .4rem; max-width: 38em; }
+  .tl-item li::marker { color: var(--accent-dim); }
 
-  ul { margin: 0; padding-left: 1.15rem; }
-  li { margin-bottom: .45rem; }
-  li:last-child { margin-bottom: 0; }
+  /* ---------- contact ---------- */
 
-    .contact {
-    display: grid;
-    grid-template-columns: max-content 1fr;
-    gap: .5rem 1.5rem;
-    margin: 0;
+  .contact-card {
+    text-align: center;
+    background:
+      radial-gradient(30rem 14rem at 50% 0%, rgba(74, 222, 128, .09), transparent 70%),
+      var(--surface);
+    border: 1px solid var(--border-soft);
+    border-radius: 18px;
+    padding: 3rem 2rem;
   }
-
-  .contact dt {
-    font-size: .8rem;
-    letter-spacing: .04em;
-    text-transform: uppercase;
-    color: #7b838d;
-    line-height: 1.85;
-  }
-
-  .contact dd {
-    margin: 0;
-    font-size: .97rem;
-    line-height: 1.85;
-    color: #e2e6ea;
-  }
+  .contact-card h2 { margin-bottom: .6rem; }
+  .contact-card .section-sub { margin: 0 auto 1.8rem; }
+  .contact-card .cta-row { justify-content: center; margin-bottom: 1.4rem; }
+  .contact-meta { font-size: .85rem; color: var(--muted); margin: 0; }
 
   footer {
-    margin-top: 3.4rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid #23262b;
-    font-size: .84rem;
-    color: #838b95;
+    margin: 3rem 0 0;
+    padding: 1.5rem 0 3rem;
+    border-top: 1px solid var(--border-soft);
+    font-size: .8rem;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .5rem;
   }
 
-    @media (max-width: 34rem) {
+  /* ---------- reveal on scroll (only when JS is running) ---------- */
+
+  .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+  .js .reveal.is-in { opacity: 1; transform: none; }
+
+  /* ---------- responsive ---------- */
+
+  @media (max-width: 46rem) {
+    .about-grid { grid-template-columns: 1fr; gap: 1.6rem; }
+    .sk-grid { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 34rem) {
     html { font-size: 17px; }
-    body { padding: 2.5rem 1.15rem 4rem; }
-    h1 { font-size: 1.8rem; }
-    .site-nav { justify-content: center; margin: -2.5rem -1.15rem 2.2rem; padding: .9rem 1.15rem; gap: .3rem .9rem; }
-    .contact { grid-template-columns: 1fr; gap: 0 0; }
-    .contact dt { line-height: 1.6; margin-top: .55rem; }
-    .contact dd { line-height: 1.6; }
-    .contact dt:first-child { margin-top: 0; }
+    .wrap { padding: 0 1rem; }
+    .brand { display: none; }
+    .site-nav .wrap { justify-content: center; }
+    .nav-links { flex-wrap: nowrap; gap: 0; }
+    .nav-links a { padding: .3rem .45rem; font-size: .72rem; }
+    .hero { padding-top: 3.5rem; }
+    .lede { font-size: 1.08rem; }
+    section { padding-top: 3.5rem; }
+    h2 { font-size: 1.5rem; }
+    .card { padding: 1.4rem 1.1rem 1.2rem; }
+    .card-head { flex-direction: column-reverse; gap: .5rem; }
+    .kpis { gap: .5rem; }
+    .kpi { padding-left: .55rem; }
+    .kpi b { font-size: 1.1rem; }
+    .kpi span { font-size: .68rem; }
+    .story-body { padding: 1.2rem 1rem 1rem; }
+    .contact-card { padding: 2.2rem 1.1rem; }
   }
 
-    @media print {
-    body { background: #fff; color: #111; max-width: none; padding: 0; }
-    h1, h2, h3, .p-name, .c-lbl, .c-val, strong { color: #000; }
-    h2::before { color: #000; }
-    a { color: #000; text-decoration: underline; }
-    .hl li::before { color: #000; }
+  @media print {
+    body { background: #fff; color: #111; }
+    body::before, .progress, .site-nav, .demo, .collapse-bottom, .cta-row { display: none !important; }
+    h1, h2, h3, h4, .p-name, strong, .stat b, .kpi b { color: #000; }
+    .grad { color: #000; background: none; }
+    a { color: #000; }
+    .card, .sk-group, .story-body, .stats, .stat, .focus-list li, .contact-card { background: none !important; border-color: #ccc; }
+    .story::details-content { block-size: auto; content-visibility: visible; }
+    .story-body, .run-log-body { display: block !important; }
+    .js .reveal { opacity: 1; transform: none; }
     .chip { background: none; border-color: #999; color: #111; }
-    .p-body { display: block !important; }
-    .demo { display: none; }
-    .site-nav { display: none; }
-    .dot-v2, .dot-v3 { fill: #444; } .dot-v1 { fill: #999; } .dot-ref { fill: #ccc; }
-    .trend-line { stroke: #444; }
-    .c-val-leak, .c-lbl-leak { fill: #b45309; }
-    .dot-leak { fill: #fff; stroke: #b45309; }
-    .stem-leak { stroke: #b45309; }
-    .meter i { background-image: repeating-linear-gradient(90deg, #000 0 9px, transparent 9px 12px); }
-    .run-log { background: none; border-color: #999; }
-    .run-log-body { display: block !important; border-top-color: #999; }
-    .run-log > summary::after { display: none; }
-    .run-table th, .run-table td { color: #111; border-bottom-color: #ccc; }
-    .run-table tr.flag td, .run-table tr.flag td.acc { color: #b45309; }
-    .run-table tr.final td, .run-table tr.final td.acc { color: #000; }
   }
 </style>
 </head>
 <body>
 
+<div class="progress" aria-hidden="true"></div>
+
 <nav class="site-nav" aria-label="Section navigation">
-  <a href="#about">About</a>
-  <a href="#projects">Projects</a>
-  <a href="#skills">Skills</a>
-  <a href="#experience">Experience</a>
-  <a href="#contact">Contact</a>
+  <div class="wrap">
+    <a class="brand" href="#top">rudra<span>.</span>arora</a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
 </nav>
 
-<h1>Rudra Arora</h1>
-<p class="lede">Computer Science student at York University, building backend, full-stack and machine learning projects.</p>
+<main class="wrap" id="top">
 
-<h2 id="about">About</h2>
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <p class="status"><span class="dot" aria-hidden="true"></span>Open to software &amp; ML co-op roles</p>
 
-<p>
-  I'm in my third year of Computer Science at York University. I build things end to
-  end: backend services and APIs, full-stack web apps, and machine learning pipelines.
-  <strong>Java and Spring Boot are what I'm strongest in.</strong> Most of my ML work
-  is in Python, with pandas, scikit-learn and PyTorch.
-</p>
+  <h1>Hi, I'm Rudra.<br><span class="grad">I build things that hold up on real data.</span></h1>
 
-<p>
-  The parts I tend to focus on are the ones that decide whether something actually
-  works. Checking the data is right before trusting a model trained on it. Making sure
-  invalid states can't happen in the first place. Covering the edge cases that break
-  quietly rather than loudly.
-</p>
-
-<p>
-  I'm looking for a co-op or internship where I can work on something that gets used.
-</p>
-
-<h2 id="projects">Projects</h2>
-
-<article class="card">
-  <h3 class="p-name">Financial Filings Data Platform</h3>
-  <p class="p-one">A stock screener built on public filings that can answer what a filter would have returned on any past date. 805 companies, 3.6 million facts.</p>
-
-  <figure class="demo">
-    <video src="media/filings-platform.mp4"
-           poster="media/filings-platform-poster.jpg"
-           controls playsinline preload="none"
-           aria-label="Screen recording of the filings screener">
-      Your browser does not support embedded video.
-    </video>
-    <figcaption>
-      Press play: filter builder, results table, and an as-of date query returning only
-      the figures on file that day.
-    </figcaption>
-  </figure>
-
-  <ul class="hl">
-    <li><strong>Point-in-time queries.</strong> Every datapoint keeps its filing date, so a 2019 query returns only what was on file that day, not figures revised years later.</li>
-    <li><strong>Caught a silent 7% error.</strong> No fourth quarter is ever filed, so summing the last four rows left every trailing-twelve-month figure about 7% low. Nothing crashed; the numbers just looked reasonable.</li>
-    <li><strong>Detects stock splits from its own stored history</strong>, with no external data source. 108 events across 104 companies, including Apple, Amazon, Nvidia and Tesla.</li>
-  </ul>
-
-  <p class="p-meta">
-    <span class="chip">Python</span>
-    <span class="chip">FastAPI</span>
-    <span class="chip">SQLite</span>
-    <span class="chip">Jinja2</span>
-    <span class="chip">HTMX</span>
-    <span class="chip">SQL</span>
-    <span class="chip">pytest</span>
-    <span class="chip">ETL</span>
+  <p class="lede">
+    Third-year Computer Science at York University. I build <strong>backend services</strong>,
+    <strong>full-stack apps</strong> and <strong>ML pipelines</strong>, and I spend most of my time
+    on the part that decides whether they're actually right.
   </p>
 
-  <details class="run-log">
-    <summary>Full write-up</summary>
-    <div class="run-log-body">
-    <p>
-      A stock screener built on public regulatory filings. It pulls raw filing data,
-      normalises it into something queryable, computes the usual financial ratios, and
-      serves it as a website. Ingestion, schema, query engine and interface are all mine.
-    </p>
+  <div class="cta-row">
+    <a class="btn primary" href="#projects">See my work
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5"/></svg>
+    </a>
+    <a class="btn" href="resume.pdf?v=2026-11">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 1.5h5.5L12.5 4.5V14.5h-8.5z"/><path d="M9.5 1.5v3h3M6 8.5h4.5M6 11h4.5"/></svg>
+      Resume
+    </a>
+    <a class="btn" href="https://github.com/RD-1205">
+      <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+      GitHub
+    </a>
+  </div>
 
-    <p>
-      The idea it's built around is small but it changes the architecture. Every free
-      screener I looked at rebuilds history from <em>today's</em> data. So when you ask one
-      "what would this filter have returned in 2019", it answers using figures that were
-      revised years later, and companies that hadn't listed yet. The results look better
-      than reality and you can't patch it afterwards, because the information needed is
-      already gone. I keep the filing date on every single datapoint, which means a
-      historical query returns only what was genuinely on file that day.
-    </p>
+  <div class="stats" role="list">
+    <div class="stat" role="listitem"><b>3.7M</b><span>financial facts ingested from public filings</span></div>
+    <div class="stat" role="listitem"><b>79.8%</b><span>salary model accuracy, up from 54.6%</span></div>
+    <div class="stat" role="listitem"><b>3</b><span>wrong numbers caught that looked completely right</span></div>
+    <div class="stat" role="listitem"><b>250+</b><span>tests across my two main projects</span></div>
+  </div>
+</header>
 
-    <p>
-      The part I'd point to is a bug I nearly shipped. Trailing-twelve-month revenue is
-      supposed to be the last four quarters added together, so that's what I did, and the
-      numbers looked completely reasonable. They were about <strong>7% too low</strong>.
-      US companies file three quarterly reports and one annual report, which means the
-      fourth quarter is never published on its own &mdash; summing "the last four rows"
-      silently picks up a quarter from the previous year instead. Nothing crashes. Every
-      margin and valuation ratio on the site is just quietly wrong.
-    </p>
+<!-- ================= ABOUT ================= -->
+<section id="about" class="reveal">
+  <span class="eyebrow">About</span>
+  <h2>Correct first, then fast.</h2>
 
-    <figure>
-      <svg viewBox="0 0 660 250" role="img"
-           aria-label="Diagram showing that summing the last four quarterly rows produces a trailing-twelve-month figure about seven percent short, because no fourth-quarter report is ever filed. The correct approach derives the fourth quarter by subtracting the nine-month figure from the annual report.">
-        <text class="c-ax" x="0" y="16">What gets filed</text>
+  <div class="about-grid">
+    <div class="prose">
+      <p>
+        I build things end to end: backend services and APIs, full-stack web apps, and machine
+        learning pipelines. <strong>Java and Spring Boot are what I'm strongest in.</strong> Most
+        of my ML work is in Python, with pandas, scikit-learn and PyTorch.
+      </p>
+      <p>
+        The parts I focus on are the ones that decide whether something actually works.
+        Checking the data is right before trusting a model trained on it. Making invalid states
+        impossible in the first place. Covering the edge cases that break quietly rather than
+        loudly.
+      </p>
+      <p>
+        I'm looking for a co-op or internship where I can work on something that gets used.
+      </p>
+    </div>
 
-        <rect class="q-real" x="0"   y="30" width="120" height="26" rx="3"/>
-        <rect class="q-real" x="128" y="30" width="120" height="26" rx="3"/>
-        <rect class="q-real" x="256" y="30" width="120" height="26" rx="3"/>
-        <rect class="q-missing" x="384" y="30" width="120" height="26" rx="3"/>
+    <ul class="focus-list">
+      <li><b>Backend &amp; APIs</b>Spring Boot, FastAPI, PostgreSQL, REST design</li>
+      <li><b>Data &amp; ML</b>Pipelines, feature engineering, leak-free evaluation</li>
+      <li><b>Testing</b>Tests that check the numbers, not just that nothing crashed</li>
+    </ul>
+  </div>
+</section>
 
-        <text class="bar-lbl" x="60"  y="48" text-anchor="middle">Q1</text>
-        <text class="bar-lbl" x="188" y="48" text-anchor="middle">Q2</text>
-        <text class="bar-lbl" x="316" y="48" text-anchor="middle">Q3</text>
-        <text class="c-val-leak" x="444" y="48" text-anchor="middle">Q4 &mdash; never filed</text>
+<!-- ================= PROJECTS ================= -->
+<section id="projects">
+  <span class="eyebrow">Projects</span>
+  <h2>Selected work</h2>
+  <p class="section-sub">The short version is on each card. Open <em>Read the full story</em> for the bugs, the fixes and the numbers behind them.</p>
 
-        <rect class="bar-gap" x="0" y="66" width="504" height="22" rx="3"/>
-        <text class="bar-note" x="252" y="81" text-anchor="middle">annual report covers the whole year</text>
+  <!-- ---------- Filings platform ---------- -->
+  <article class="card reveal">
+    <div class="card-head">
+      <h3 class="p-name">Financial Filings Data Platform</h3>
+      <span class="p-tag featured">Featured</span>
+    </div>
+    <p class="p-one">A stock screener built on public SEC filings that can answer what a filter would have returned on <em>any past date</em>, without peeking at numbers revised later.</p>
 
-        <text class="c-ax" x="0" y="124">Trailing twelve months</text>
+    <div class="kpis">
+      <div class="kpi"><b>818</b><span>companies, 3.7M facts</span></div>
+      <div class="kpi warn"><b>~7%</b><span>silent error found and fixed</span></div>
+      <div class="kpi"><b>199</b><span>tests passing</span></div>
+    </div>
 
-        <rect class="bar-bad" x="0" y="138" width="469" height="24" rx="3"/>
-        <text class="bar-lbl" x="8" y="155">Sum the last four rows</text>
-        <text class="c-val-leak" x="640" y="155" text-anchor="end">~7% short</text>
-
-        <rect class="bar-ok" x="0" y="172" width="504" height="24" rx="3"/>
-        <text class="bar-lbl" x="8" y="189">Annual minus the nine-month figure</text>
-        <text class="c-val" x="640" y="189" text-anchor="end">correct</text>
-
-        <text class="bar-note" x="0" y="222">Reaching back four rows crosses into the prior year and double-counts a quarter.</text>
-        <text class="bar-note" x="0" y="238">Nothing throws. The output is plausible, which is why it survived review.</text>
-      </svg>
+    <figure class="demo">
+      <video src="media/filings-platform.mp4"
+             poster="media/filings-platform-poster.jpg"
+             controls playsinline preload="none"
+             aria-label="Screen recording of the filings screener">
+        Your browser does not support embedded video.
+      </video>
       <figcaption>
-        The fourth quarter has to be derived, not read. Adding up the last four available
-        rows reaches back into the previous fiscal year, which is small enough to look
-        right and large enough to make every downstream ratio wrong.
+        Press play: filter builder, results table, and an as-of date query returning only the
+        figures on file that day.
       </figcaption>
     </figure>
 
-    <p>
-      The fix took a few lines. What took longer was deciding what to test. Asserting the
-      code doesn't raise an exception would have caught nothing here, so the tests assert
-      that the numbers <em>reconcile</em> &mdash; that four quarters add up to the year they
-      belong to. Several other tests are the same shape: a company with negative equity
-      must not be able to appear in a "highest return on equity" ranking, because dividing
-      by a negative number produces a spectacular result for a company that is technically
-      insolvent.
-    </p>
-
-    <p>
-      The other genuinely hard part is that the source data has no consistent vocabulary.
-      Filers pick from roughly <strong>14,000</strong> possible field names, and two
-      companies in the same industry routinely pick different ones for the same concept.
-      Extracting a single field name silently returns nothing for a large share of the
-      market, so there's a resolution layer that maps candidate names onto one schema and
-      records which one it used, so any figure can be traced back to the filing it came
-      from.
-    </p>
-
-    <details class="run-log">
-      <summary>What went wrong, and what the real data resolved</summary>
-      <div class="run-log-body">
-        <div class="run-table-wrap"><table class="run-table">
-          <thead>
-            <tr><th>Problem</th><th>What it does if you miss it</th></tr>
-          </thead>
-          <tbody>
-            <tr class="flag">
-              <td>No fourth quarter is ever filed</td>
-              <td class="acc">Every TTM figure ~7% low</td>
-            </tr>
-            <tr>
-              <td>~14,000 possible field names, chosen freely</td>
-              <td class="acc">Blank data for much of the market</td>
-            </tr>
-            <tr>
-              <td>Quarterly cash flow is reported year-to-date, not per quarter</td>
-              <td class="acc">Quarterly cash flow triple-counts</td>
-            </tr>
-            <tr>
-              <td>Figures get revised months or years after publication</td>
-              <td class="acc">History rewrites itself</td>
-            </tr>
-            <tr>
-              <td>Filing date is weeks after the period it covers</td>
-              <td class="acc">Historical queries see the future</td>
-            </tr>
-            <tr>
-              <td>Balance sheet and income statement use different period types</td>
-              <td class="acc">Ratios silently drop to null</td>
-            </tr>
-            <tr class="flag">
-              <td>Per-share figures restate retroactively on a stock split</td>
-              <td class="acc">Series splices two bases</td>
-            </tr>
-            <tr class="final">
-              <td>All seven handled and covered by tests</td>
-              <td class="acc">122 passing</td>
-            </tr>
-          </tbody>
-        </table></div>
-
-        <p class="rt-label">Field resolution on real filings, 805 companies</p>
-        <div class="run-table-wrap"><table class="run-table">
-          <thead><tr><th>Field</th><th>Resolved</th></tr></thead>
-          <tbody>
-            <tr class="final"><td>Net income, total assets, equity</td><td class="acc">96%</td></tr>
-            <tr><td>Earnings per share, share count</td><td class="acc">93&ndash;96%</td></tr>
-            <tr><td>Operating cash flow</td><td class="acc">95%</td></tr>
-            <tr><td>Revenue, capital expenditure</td><td class="acc">89&ndash;90%</td></tr>
-            <tr><td>Operating income, total liabilities</td><td class="acc">75&ndash;76%</td></tr>
-            <tr><td>Cost of revenue</td><td class="acc">68%</td></tr>
-            <tr><td>Inventory &mdash; service companies hold none</td><td class="acc">61%</td></tr>
-            <tr><td>Gross profit &mdash; back-computed where absent</td><td class="acc">54%</td></tr>
-          </tbody>
-        </table></div>
-      </div>
-    </details>
-
-    <p>
-      I built it first against a synthetic corpus &mdash; six fake companies, each designed
-      to break one specific thing &mdash; then ran it on real filings.
-      <strong>3.6 million facts across 805 companies</strong>, drawn from about 49,000
-      filings. The field-name mapping resolved net income, total assets and equity for
-      <strong>96%</strong> of them, and revenue for <strong>89%</strong>.
-      Apple's 2021 revenue came out at $365.82B against $365.82B in the actual filing.
-    </p>
-
-    <p>
-      Real data also surfaced a second wrong number, and this one I would not have found
-      any other way. Apple's earnings-per-share history read
-      <span class="mono-inline">8.31, 9.21, 2.98, 2.97</span> &mdash; a fourfold drop
-      between two years where nothing happened. The cause is a stock split. When a company
-      splits its stock it retroactively restates its historical per-share figures, but only
-      for the years still shown as comparatives in its next report. Older years keep the
-      original numbers. My "use the most recently published value" rule &mdash; correct for
-      revenue &mdash; was silently stitching two different bases into one series.
-    </p>
-
-    <p>
-      The fix fell out of a decision I'd made much earlier for a different reason. Because
-      I keep <em>every</em> published version of every figure rather than overwriting, the
-      same year restated across two reports differs by exactly the split ratio. That let me
-      detect <strong>108 split events across 104 companies</strong> from data I already
-      had, with no external data source. The well-known ones match public split history
-      &mdash; Apple 7:1 and 4:1, Amazon 20:1, Nvidia 4:1 and 10:1, Tesla 5:1 and 3:1.
-      Keeping history instead of overwriting it paid for itself twice.
-    </p>
-    </div>
-  </details>
-
-  <p class="p-links"><a href="https://github.com/RD-1205">Code on GitHub</a></p>
-</article>
-
-<article class="card">
-  <h3 class="p-name">Job Market Salary Predictor</h3>
-  <p class="p-one">Predicts salary bands from job postings, built end to end: model, API, database and interface.</p>
-
-  <figure>
-    <svg viewBox="0 0 660 270" role="img"
-         aria-label="Accuracy by model version on a 3-class task, plotted as connected points: baseline 47.8 percent, first version 54.6 percent, two-stage model 79.8 percent, validated on unseen employers 71.4 percent. A side branch shows an 85 percent result that was identified and rejected as a data leak, the model reading salaries out of the posting text.">
-      <line class="c-grid" x1="55" y1="210" x2="635" y2="210"/>
-      <line class="c-grid" x1="55" y1="165" x2="635" y2="165"/>
-      <line class="c-grid" x1="55" y1="120" x2="635" y2="120"/>
-      <line class="c-grid" x1="55" y1="75" x2="635" y2="75"/>
-      <line class="c-grid" x1="55" y1="30" x2="635" y2="30"/>
-
-      <text class="c-ax" x="55" y="18">All runs: 3-class task</text>
-
-      <text class="c-ax" x="45" y="214" text-anchor="end">0</text>
-      <text class="c-ax" x="45" y="169" text-anchor="end">25</text>
-      <text class="c-ax" x="45" y="124" text-anchor="end">50</text>
-      <text class="c-ax" x="45" y="79" text-anchor="end">75</text>
-      <text class="c-ax" x="45" y="34" text-anchor="end">100%</text>
-
-      <polyline class="trend-line"
-        points="113,124 229,112 461,66 577,81"/>
-
-      <line class="stem-leak" x1="229" y1="112" x2="345" y2="57"/>
-
-      <circle class="dot-ref" cx="113" cy="124" r="6"/>
-      <text class="c-val" x="113" y="106" text-anchor="middle">47.8%</text>
-      <text class="c-lbl" x="113" y="232" text-anchor="middle">Baseline</text>
-
-      <circle class="dot-v1" cx="229" cy="112" r="6"/>
-      <text class="c-val" x="229" y="94" text-anchor="middle">54.6%</text>
-      <text class="c-lbl" x="229" y="232" text-anchor="middle">First version</text>
-
-      <circle class="dot-leak" cx="345" cy="57" r="6"/>
-      <text class="c-val-leak" x="345" y="39" text-anchor="middle">~85%</text>
-      <text class="c-lbl" x="345" y="232" text-anchor="middle">Leak, rejected</text>
-      <text class="c-lbl-leak" x="345" y="246" text-anchor="middle">(read salary from text)</text>
-
-      <circle class="dot-v2" cx="461" cy="66" r="6"/>
-      <text class="c-val" x="461" y="48" text-anchor="middle">79.8%</text>
-      <text class="c-lbl" x="461" y="232" text-anchor="middle">Two-stage model</text>
-
-      <circle class="dot-v3" cx="577" cy="81" r="6"/>
-      <text class="c-val" x="577" y="63" text-anchor="middle">71.4%</text>
-      <text class="c-lbl" x="577" y="232" text-anchor="middle">Unseen employers</text>
-    </svg>
-    <figcaption>
-      Accuracy on held-out data, one point per model version. The dashed branch is a result
-      I rejected as a data leak.
-    </figcaption>
-  </figure>
-
-  <ul class="hl">
-    <li><strong>54.6% to 79.8%</strong> against a 47.8% majority-class baseline, by rebuilding it as a two-stage model: TF-IDF feeding gradient boosting.</li>
-    <li><strong>Rejected an easy 85%.</strong> The model was reading the salary straight out of the posting text. That's a leak, not signal.</li>
-    <li><strong>71.4% on employers it never saw</strong> during training. That's the number that holds up. 57 tests, most of them checking the data rather than the code.</li>
-  </ul>
-
-  <p class="p-meta">
-    <span class="chip">Python</span>
-    <span class="chip">PyTorch</span>
-    <span class="chip">scikit-learn</span>
-    <span class="chip">TF-IDF</span>
-    <span class="chip">gradient boosting</span>
-    <span class="chip">FastAPI</span>
-    <span class="chip">PostgreSQL</span>
-    <span class="chip">Streamlit</span>
-    <span class="chip">pytest</span>
-  </p>
-
-  <details class="run-log">
-    <summary>Full write-up</summary>
-    <div class="run-log-body">
-    <p>
-      Predicts salaries from job postings. I built the whole thing: a FastAPI backend,
-      PostgreSQL for storage, and a Streamlit interface so people who don't write code
-      could query it without going through me.
-    </p>
-    <p>
-      The part I'd point to is the rebuild. My first model got <strong>54.6%</strong>,
-      which sounds fine until you check it against a <strong>47.8% baseline</strong>. I
-      reworked it into a two-stage model, TF-IDF feeding into gradient boosting, and got
-      it to <strong>79.8%</strong>.
-    </p>
-    <p>
-      Along the way I caught an easy <strong>85%</strong> that turned out to be the model
-      reading salaries straight out of the posting text, a leak, not a real signal, so I
-      identified it and rejected it. To make sure the real number held up, I validated on
-      employers the model had never seen, which came in at <strong>71.4%</strong>. I
-      documented the whole process for both technical and non-technical readers.
-    </p>
-
-    <details class="run-log">
-      <summary>Full run log</summary>
-      <div class="run-log-body">
-        <p class="rt-label">Earlier iteration (4-class)</p>
-        <div class="run-table-wrap"><table class="run-table">
-          <thead>
-            <tr><th>Run</th><th>Accuracy</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Initial, job_category built but never passed to the model</td>
-              <td class="acc">46%</td>
-            </tr>
-            <tr>
-              <td>Bug fixed + model comparison + tuning</td>
-              <td class="acc">49.6%</td>
-            </tr>
-            <tr>
-              <td>Target encoding replacing label encoding, + company_name</td>
-              <td class="acc">51.8%</td>
-            </tr>
-            <tr>
-              <td>Merged "Low (&lt;$50K)" into Mid, 4 classes to 3</td>
-              <td class="acc">54.6% test / 53.9% CV</td>
-            </tr>
-          </tbody>
-        </table></div>
-
-        <p class="rt-label">3-class, 35,578 rows unless noted</p>
-        <div class="run-table-wrap"><table class="run-table">
-          <thead>
-            <tr><th>Run</th><th>Accuracy</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Majority-class baseline</td>
-              <td class="acc">47.81%</td>
-            </tr>
-            <tr>
-              <td>Full pipeline, 2,500-row smoke test</td>
-              <td class="acc">70.20%</td>
-            </tr>
-            <tr>
-              <td>Text-only, 8K subsample, first signal</td>
-              <td class="acc">72.00%</td>
-            </tr>
-            <tr class="flag">
-              <td>Text-only, 14K sample, raw postings with the salary string left in &mdash; leak, rejected</td>
-              <td class="acc">~85%</td>
-            </tr>
-            <tr>
-              <td>Text-only, 14K sample, stripped</td>
-              <td class="acc">74.79%</td>
-            </tr>
-            <tr class="flag">
-              <td>Text-only, 14K sample, raw/leaky</td>
-              <td class="acc">75.54%</td>
-            </tr>
-            <tr>
-              <td>Full stack without text features</td>
-              <td class="acc">75.17%</td>
-            </tr>
-            <tr>
-              <td>Text-only, OOF folds</td>
-              <td class="acc">76.1 / 76.7 / 77.1 / 77.0 / 77.7%</td>
-            </tr>
-            <tr>
-              <td>Text-only, held-out test</td>
-              <td class="acc">77.77%</td>
-            </tr>
-            <tr class="final">
-              <td>Full stack, final</td>
-              <td class="acc">79.75%</td>
-            </tr>
-            <tr>
-              <td>5-fold CV, 3 folds run</td>
-              <td class="acc">80.34 / 79.40 / 78.61 &rarr; 79.45% &plusmn; 0.71%</td>
-            </tr>
-            <tr>
-              <td>Final model, validated on employers unseen during training</td>
-              <td class="acc">71.4%</td>
-            </tr>
-          </tbody>
-        </table></div>
-      </div>
-    </details>
-
-    <p>
-      There are 57 tests, and most of them check the data rather than the code.
-    </p>
-    </div>
-  </details>
-
-  <p class="p-links"><a href="https://github.com/RD-1205">Code on GitHub</a></p>
-</article>
-
-<article class="card">
-  <h3 class="p-name">Consultation Booking Platform</h3>
-  <p class="p-one">Group project: a consulting marketplace with three roles (client, consultant, admin), JWT auth and an approval step for new consultants.</p>
-
-  <figure class="demo">
-    <video src="media/consulting-platform.mp4"
-           poster="media/consulting-platform-poster.jpg"
-           controls playsinline preload="none"
-           aria-label="Screen recording of the consultation booking platform">
-      Your browser does not support embedded video.
-    </video>
-    <figcaption>
-      Press play: role selection, sign-in, booking a consultation, and the Gemini assistant
-      working inside the flow.
-    </figcaption>
-  </figure>
-
-  <ul class="hl">
-    <li><strong>Invalid transitions are rejected.</strong> A booking moves requested, confirmed, paid, completed through state objects, with rejected and cancelled as exits. Anything out of order is refused on the server, not trusted from the client.</li>
-    <li><strong>Payment method chosen at runtime.</strong> Credit card, debit card, PayPal and bank transfer sit behind one interface, and cancellations follow refund rules.</li>
-    <li><strong>The Gemini assistant lives inside the booking flow</strong>, not in a chat window beside it, so the AI works within a process that already has defined rules.</li>
-  </ul>
-
-  <p class="p-meta">
-    <span class="chip">React</span>
-    <span class="chip">Spring Boot</span>
-    <span class="chip">PostgreSQL</span>
-    <span class="chip">Docker</span>
-    <span class="chip">Gemini API</span>
-    <span class="chip">REST</span>
-  </p>
-
-  <details class="run-log">
-    <summary>Full write-up</summary>
-    <div class="run-log-body">
-    <p>
-      A booking platform for consultations, built as a group project. The appointment lifecycle is modelled as real
-      states, with validation that rejects transitions that shouldn't be possible rather
-      than trusting whatever the client sends.
-    </p>
-    <p>
-      It has a Gemini chatbot built into the booking flow itself, not sitting off to the
-      side as a separate assistant. We wanted the AI to work inside a process that already
-      had defined rules.
-    </p>
-    </div>
-  </details>
-
-  <p class="p-links"><a href="https://github.com/RD-1205">Code on GitHub</a></p>
-</article>
-
-<article class="card">
-  <h3 class="p-name">Full-Stack Chess Engine</h3>
-  <p class="p-one">A chess engine with the AI and all the rule checking on the server.</p>
-
-  <ul class="hl">
-    <li><strong>The edge cases are the project.</strong> Castling, en passant, promotion, and check, checkmate and stalemate detection. Those are where a lot of hobby engines quietly break, so getting them right was most of the work.</li>
-    <li><strong>Minimax with alpha-beta pruning</strong> for the search, running server-side behind a REST API.</li>
-  </ul>
-
-  <p class="p-meta">
-    <span class="chip">Java</span>
-    <span class="chip">Spring Boot</span>
-    <span class="chip">REST</span>
-    <span class="chip">JavaScript</span>
-  </p>
-
-  <p class="p-links"><a href="https://github.com/RD-1205">Code on GitHub</a></p>
-</article>
-
-<h2 id="skills">Skills</h2>
-
-<p class="meta" style="margin-bottom:1.6rem">
-  Ordered roughly by how much I've actually built with each, strongest first.
-</p>
-
-<div class="sk-group">
-  <h3>Languages</h3>
-  <div class="sk-row"><span class="sk-name">Java</span><span class="meter"><i class="l3"></i></span></div>
-  <div class="sk-row"><span class="sk-name">Python</span><span class="meter"><i class="l3"></i></span></div>
-  <div class="sk-row"><span class="sk-name">SQL</span><span class="meter"><i class="l3"></i></span></div>
-  <div class="sk-row"><span class="sk-name">JavaScript</span><span class="meter"><i class="l2"></i></span></div>
-</div>
-
-<div class="sk-group">
-  <h3>Backend, APIs and infrastructure</h3>
-  <div class="sk-row"><span class="sk-name">Spring Boot</span><span class="meter"><i class="l3"></i></span></div>
-  <div class="sk-row"><span class="sk-name">REST API design</span><span class="meter"><i class="l3"></i></span></div>
-  <div class="sk-row"><span class="sk-name">PostgreSQL</span><span class="meter"><i class="l3"></i></span></div>
-  <div class="sk-row"><span class="sk-name">FastAPI</span><span class="meter"><i class="l3"></i></span></div>
-  <div class="sk-row"><span class="sk-name">SQLite</span><span class="meter"><i class="l3"></i></span></div>
-  <div class="sk-row"><span class="sk-name">Server-rendered templating (Jinja2, HTMX)</span><span class="meter"><i class="l2"></i></span></div>
-  <div class="sk-row"><span class="sk-name">Git</span><span class="meter"><i class="l3"></i></span></div>
-  <div class="sk-row"><span class="sk-name">Docker</span><span class="meter"><i class="l2"></i></span></div>
-  <div class="sk-row"><span class="sk-name">GitHub Actions</span><span class="meter"><i class="l2"></i></span></div>
-  <div class="sk-row"><span class="sk-name">React</span><span class="meter"><i class="l2"></i></span></div>
-  <div class="sk-row"><span class="sk-name">GCP, AWS</span><span class="meter"><i class="l1"></i></span></div>
-</div>
-
-<div class="sk-group">
-  <h3>Testing and data quality</h3>
-  <div class="sk-row"><span class="sk-name">pytest</span><span class="meter"><i class="l3"></i></span></div>
-  <div class="sk-row"><span class="sk-name">Dataset validation</span><span class="meter"><i class="l3"></i></span></div>
-  <div class="sk-row"><span class="sk-name">Schema design</span><span class="meter"><i class="l3"></i></span></div>
-  <div class="sk-row"><span class="sk-name">Data leakage detection</span><span class="meter"><i class="l3"></i></span></div>
-  <div class="sk-row"><span class="sk-name">Train/validation design</span><span class="meter"><i class="l3"></i></span></div>
-</div>
-
-<div class="sk-group">
-  <h3>ML and data</h3>
-  <div class="sk-row"><span class="sk-name">pandas, NumPy</span><span class="meter"><i class="l3"></i></span></div>
-  <div class="sk-row"><span class="sk-name">scikit-learn</span><span class="meter"><i class="l3"></i></span></div>
-  <div class="sk-row"><span class="sk-name">Feature engineering</span><span class="meter"><i class="l3"></i></span></div>
-  <div class="sk-row"><span class="sk-name">LightGBM, gradient boosting</span><span class="meter"><i class="l3"></i></span></div>
-  <div class="sk-row"><span class="sk-name">Model evaluation</span><span class="meter"><i class="l3"></i></span></div>
-  <div class="sk-row"><span class="sk-name">PyTorch</span><span class="meter"><i class="l2"></i></span></div>
-  <div class="sk-row"><span class="sk-name">TF-IDF, regression</span><span class="meter"><i class="l2"></i></span></div>
-  <div class="sk-row"><span class="sk-name">ETL and data pipelines</span><span class="meter"><i class="l3"></i></span></div>
-  <div class="sk-row"><span class="sk-name">Plotly, Streamlit</span><span class="meter"><i class="l2"></i></span></div>
-</div>
-
-<div class="legend">
-  <span><i class="key"></i>Built and shipped with it</span>
-  <span><i class="key k2"></i>Working knowledge</span>
-  <span><i class="key k1"></i>Some exposure</span>
-</div>
-
-<h2 id="experience">Experience</h2>
-
-<div class="timeline">
-
-  <div class="tl-item">
-    <h3>Study Space Assistant</h3>
-    <p class="tl-org">York University Libraries</p>
-    <p class="tl-when">May 2026 – present</p>
-    <ul>
-      <li>
-        Support day-to-day operations across 5 campus locations, including shipping
-        logistics and moving resources between facilities.
-      </li>
-      <li>
-        Coordinate between staff and building users. Where an issue keeps coming back,
-        I escalate it instead of handling the same thing repeatedly.
-      </li>
+    <ul class="hl">
+      <li><strong>Point-in-time queries.</strong> Every datapoint keeps its filing date, so a 2019 query returns only what was on file that day, not figures revised years later.</li>
+      <li><strong>Caught a silent 7% error.</strong> No fourth quarter is ever filed, so summing the last four rows left every trailing-twelve-month figure about 7% low. Nothing crashed; the numbers just looked reasonable.</li>
+      <li><strong>Detects stock splits from its own history</strong>, with no external data source: 113 events across 108 companies, including Apple, Amazon, Nvidia and Tesla.</li>
+      <li><strong>Keeps itself current.</strong> Prices for 824 tickers refresh nightly and on every start-up, and the derived ratios rebuild straight after, so a page never shows a stale price next to a fresh one.</li>
     </ul>
-  </div>
 
-  <div class="tl-item">
-    <h3>Student Success Mentor Lead</h3>
-    <p class="tl-org">York University Libraries</p>
-    <p class="tl-when">Fall 2024 – present</p>
-    <ul>
-      <li>Lead a team of 5 mentors across 3 campuses and standardised how scheduling works between them.</li>
-      <li>Standardised cross-platform content scheduling, which contributed to a 30% increase in audience growth.</li>
-      <li>Plan and run 2 multi-campus events a month. Event sign-ups went up 40% after we changed how we promoted them.</li>
-      <li>Handle WordPress updates and posting across Instagram, Twitter and YouTube, and track engagement to decide what to do differently.</li>
-    </ul>
-  </div>
+    <p class="p-meta">
+      <span class="chip">Python</span>
+      <span class="chip">FastAPI</span>
+      <span class="chip">SQLite</span>
+      <span class="chip">Jinja2</span>
+      <span class="chip">HTMX</span>
+      <span class="chip">SQL</span>
+      <span class="chip">pytest</span>
+      <span class="chip">ETL</span>
+    </p>
 
-  <div class="tl-item">
-    <h3>BSc Computer Science</h3>
-    <p class="tl-org">York University, Toronto</p>
-    <p class="tl-when">Winter 2024 – present</p>
-    <p>
-      Currently in third year.
+    <div class="card-foot">
+      <details class="story">
+        <summary>
+          <span class="when-closed">Read the full story</span><span class="when-open">Hide the full story</span>
+          <span class="rt" data-readtime></span>
+          <svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6"/></svg>
+        </summary>
+        <div class="story-body prose">
+          <h4>The idea</h4>
+          <p>
+            A stock screener built on public regulatory filings. It pulls raw filing data,
+            normalises it into something queryable, computes the usual financial ratios, and
+            serves it as a website. Ingestion, schema, query engine and interface are all mine.
           </p>
+          <p>
+            The idea it's built around is small but it changes the architecture. Every free
+            screener I looked at rebuilds history from <em>today's</em> data. So when you ask one
+            "what would this filter have returned in 2019", it answers using figures that were
+            revised years later, and companies that hadn't listed yet. The results look better
+            than reality and you can't patch it afterwards, because the information needed is
+            already gone. I keep the filing date on every single datapoint, which means a
+            historical query returns only what was genuinely on file that day.
+          </p>
+
+          <h4>The bug I nearly shipped</h4>
+          <p>
+            Trailing-twelve-month revenue is supposed to be the last four quarters added together,
+            so that's what I did, and the numbers looked completely reasonable. They were about
+            <strong>7% too low</strong>. US companies file three quarterly reports and one annual
+            report, which means the fourth quarter is never published on its own &mdash; summing
+            "the last four rows" silently picks up a quarter from the previous year instead.
+            Nothing crashes. Every margin and valuation ratio on the site is just quietly wrong.
+          </p>
+
+          <figure class="chart-panel">
+            <svg viewBox="0 0 660 250" role="img"
+                 aria-label="Diagram showing that summing the last four quarterly rows produces a trailing-twelve-month figure about seven percent short, because no fourth-quarter report is ever filed. The correct approach derives the fourth quarter by subtracting the nine-month figure from the annual report.">
+              <text class="c-ax" x="0" y="16">What gets filed</text>
+
+              <rect class="q-real" x="0"   y="30" width="120" height="26" rx="3"/>
+              <rect class="q-real" x="128" y="30" width="120" height="26" rx="3"/>
+              <rect class="q-real" x="256" y="30" width="120" height="26" rx="3"/>
+              <rect class="q-missing" x="384" y="30" width="120" height="26" rx="3"/>
+
+              <text class="bar-lbl" x="60"  y="48" text-anchor="middle">Q1</text>
+              <text class="bar-lbl" x="188" y="48" text-anchor="middle">Q2</text>
+              <text class="bar-lbl" x="316" y="48" text-anchor="middle">Q3</text>
+              <text class="c-val-leak" x="444" y="48" text-anchor="middle">Q4 &mdash; never filed</text>
+
+              <rect class="bar-gap" x="0" y="66" width="504" height="22" rx="3"/>
+              <text class="bar-note" x="252" y="81" text-anchor="middle">annual report covers the whole year</text>
+
+              <text class="c-ax" x="0" y="124">Trailing twelve months</text>
+
+              <rect class="bar-bad" x="0" y="138" width="469" height="24" rx="3"/>
+              <text class="bar-lbl" x="8" y="155">Sum the last four rows</text>
+              <text class="c-val-leak" x="640" y="155" text-anchor="end">~7% short</text>
+
+              <rect class="bar-ok" x="0" y="172" width="504" height="24" rx="3"/>
+              <text class="bar-lbl" x="8" y="189">Annual minus the nine-month figure</text>
+              <text class="c-val" x="640" y="189" text-anchor="end">correct</text>
+
+              <text class="bar-note" x="0" y="222">Reaching back four rows crosses into the prior year and double-counts a quarter.</text>
+              <text class="bar-note" x="0" y="238">Nothing throws. The output is plausible, which is why it survived review.</text>
+            </svg>
+            <figcaption>
+              The fourth quarter has to be derived, not read. Adding up the last four available rows
+              reaches back into the previous fiscal year: small enough to look right, large enough
+              to make every downstream ratio wrong.
+            </figcaption>
+          </figure>
+
+          <p>
+            The fix took a few lines. What took longer was deciding what to test. Asserting the
+            code doesn't raise an exception would have caught nothing here, so the tests assert
+            that the numbers <em>reconcile</em> &mdash; that four quarters add up to the year they
+            belong to. Several other tests are the same shape: a company with negative equity
+            must not be able to appear in a "highest return on equity" ranking, because dividing
+            by a negative number produces a spectacular result for a company that is technically
+            insolvent.
+          </p>
+
+          <div class="callout ok">
+            The same missing-Q4 problem came back later for earnings per share, where the
+            trailing figure was quietly falling back to last year's annual number. Same fix,
+            derived Q4, now applied to per-share data too.
+          </div>
+
+          <h4>No consistent vocabulary</h4>
+          <p>
+            Filers pick from roughly <strong>14,000</strong> possible field names, and two
+            companies in the same industry routinely pick different ones for the same concept.
+            Extracting a single field name silently returns nothing for a large share of the
+            market, so there's a resolution layer that maps candidate names onto one schema and
+            records which one it used, so any figure can be traced back to the filing it came
+            from.
+          </p>
+
+          <details class="run-log">
+            <summary>What went wrong, and what the real data resolved</summary>
+            <div class="run-log-body">
+              <div class="run-table-wrap"><table class="run-table">
+                <thead>
+                  <tr><th>Problem</th><th>What it does if you miss it</th></tr>
+                </thead>
+                <tbody>
+                  <tr class="flag"><td>No fourth quarter is ever filed</td><td class="acc">Every TTM figure ~7% low</td></tr>
+                  <tr><td>~14,000 possible field names, chosen freely</td><td class="acc">Blank data for much of the market</td></tr>
+                  <tr><td>Quarterly cash flow is reported year-to-date, not per quarter</td><td class="acc">Quarterly cash flow triple-counts</td></tr>
+                  <tr><td>Figures get revised months or years after publication</td><td class="acc">History rewrites itself</td></tr>
+                  <tr><td>Filing date is weeks after the period it covers</td><td class="acc">Historical queries see the future</td></tr>
+                  <tr><td>Balance sheet and income statement use different period types</td><td class="acc">Ratios silently drop to null</td></tr>
+                  <tr class="flag"><td>Per-share figures restate retroactively on a stock split</td><td class="acc">Series splices two bases</td></tr>
+                  <tr class="final"><td>All handled and covered by tests</td><td class="acc">199 passing</td></tr>
+                </tbody>
+              </table></div>
+
+              <p class="rt-label">Field resolution on real filings, first 805 companies</p>
+              <div class="run-table-wrap"><table class="run-table">
+                <thead><tr><th>Field</th><th>Resolved</th></tr></thead>
+                <tbody>
+                  <tr class="final"><td>Net income, total assets, equity</td><td class="acc">96%</td></tr>
+                  <tr><td>Earnings per share, share count</td><td class="acc">93&ndash;96%</td></tr>
+                  <tr><td>Operating cash flow</td><td class="acc">95%</td></tr>
+                  <tr><td>Revenue, capital expenditure</td><td class="acc">89&ndash;90%</td></tr>
+                  <tr><td>Operating income, total liabilities</td><td class="acc">75&ndash;76%</td></tr>
+                  <tr><td>Cost of revenue</td><td class="acc">68%</td></tr>
+                  <tr><td>Inventory &mdash; service companies hold none</td><td class="acc">61%</td></tr>
+                  <tr><td>Gross profit &mdash; back-computed where absent</td><td class="acc">54%</td></tr>
+                </tbody>
+              </table></div>
+            </div>
+          </details>
+
+          <h4>From fake data to real data</h4>
+          <p>
+            I built it first against a synthetic corpus &mdash; six fake companies, each designed to
+            break one specific thing &mdash; then ran it on real filings. It now holds
+            <strong>3.7 million facts across 818 companies</strong>. The field-name mapping resolved
+            net income, total assets and equity for <strong>96%</strong> of them, and revenue for
+            <strong>89%</strong>. Apple's 2021 revenue came out at $365.82B against $365.82B in the
+            actual filing.
+          </p>
+
+          <h4>The second wrong number</h4>
+          <p>
+            Real data surfaced a second wrong number, and this one I would not have found any
+            other way. Apple's earnings-per-share history read
+            <span class="mono-inline">8.31, 9.21, 2.98, 2.97</span> &mdash; a fourfold drop between
+            two years where nothing happened. The cause is a stock split. When a company splits its
+            stock it retroactively restates its historical per-share figures, but only for the years
+            still shown as comparatives in its next report. Older years keep the original numbers.
+            My "use the most recently published value" rule &mdash; correct for revenue &mdash; was
+            silently stitching two different bases into one series.
+          </p>
+          <p>
+            The fix fell out of a decision I'd made much earlier for a different reason. Because I
+            keep <em>every</em> published version of every figure rather than overwriting, the same
+            year restated across two reports differs by exactly the split ratio. That let me detect
+            <strong>113 split events across 108 companies</strong> from data I already had. The
+            well-known ones match public split history &mdash; Apple 7:1 and 4:1, Amazon 20:1,
+            Nvidia 4:1 and 10:1, Tesla 5:1 and 3:1. Keeping history instead of overwriting it paid
+            for itself twice.
+          </p>
+
+          <h4>Keeping it current</h4>
+          <p>
+            A screener is only useful if its numbers are fresh, and I found out the hard way that
+            "fresh" has more than one layer. At one point a company page showed a market cap and P/E
+            computed from a price weeks out of date, because the ratio table was only rebuilt by
+            hand. Now every start-up and a nightly job run one ordered refresh: pull new prices for
+            all <strong>824 tickers</strong>, rebuild the ratio snapshot, then recompute the market
+            mood gauge. Price charts gained live 1-day and 5-day views from intraday bars.
+          </p>
+          <p>
+            The mood gauge is labelled as partial on purpose: it computes 3 of the 7 usual
+            components from my own price data, and says so, rather than filling the gaps with
+            numbers I don't have.
+          </p>
+
+          <button class="collapse-bottom" type="button" data-collapse>Collapse &uarr;</button>
+        </div>
+      </details>
+      <p class="p-links"><a href="https://github.com/RD-1205">Code on GitHub &rarr;</a></p>
+    </div>
+  </article>
+
+  <!-- ---------- Salary predictor ---------- -->
+  <article class="card reveal">
+    <div class="card-head">
+      <h3 class="p-name">Job Market Salary Predictor</h3>
+      <span class="p-tag">Machine learning</span>
+    </div>
+    <p class="p-one">Predicts salary bands from job postings, built end to end: model, API, database and interface.</p>
+
+    <div class="kpis">
+      <div class="kpi"><b>79.8%</b><span>accuracy, vs a 47.8% baseline</span></div>
+      <div class="kpi warn"><b>85%</b><span>result rejected as a data leak</span></div>
+      <div class="kpi"><b>71.4%</b><span>on employers it never saw</span></div>
+    </div>
+
+    <figure class="chart-panel">
+      <svg viewBox="0 0 660 270" role="img"
+           aria-label="Accuracy by model version on a 3-class task, plotted as connected points: baseline 47.8 percent, first version 54.6 percent, two-stage model 79.8 percent, validated on unseen employers 71.4 percent. A side branch shows an 85 percent result that was identified and rejected as a data leak, the model reading salaries out of the posting text.">
+        <line class="c-grid" x1="55" y1="210" x2="635" y2="210"/>
+        <line class="c-grid" x1="55" y1="165" x2="635" y2="165"/>
+        <line class="c-grid" x1="55" y1="120" x2="635" y2="120"/>
+        <line class="c-grid" x1="55" y1="75" x2="635" y2="75"/>
+        <line class="c-grid" x1="55" y1="30" x2="635" y2="30"/>
+
+        <text class="c-ax" x="55" y="18">All runs: 3-class task</text>
+
+        <text class="c-ax" x="45" y="214" text-anchor="end">0</text>
+        <text class="c-ax" x="45" y="169" text-anchor="end">25</text>
+        <text class="c-ax" x="45" y="124" text-anchor="end">50</text>
+        <text class="c-ax" x="45" y="79" text-anchor="end">75</text>
+        <text class="c-ax" x="45" y="34" text-anchor="end">100%</text>
+
+        <polyline class="trend-line" points="113,124 229,112 461,66 577,81"/>
+
+        <line class="stem-leak" x1="229" y1="112" x2="345" y2="57"/>
+
+        <circle class="dot-ref" cx="113" cy="124" r="6"/>
+        <text class="c-val" x="113" y="106" text-anchor="middle">47.8%</text>
+        <text class="c-lbl" x="113" y="232" text-anchor="middle">Baseline</text>
+
+        <circle class="dot-v1" cx="229" cy="112" r="6"/>
+        <text class="c-val" x="229" y="94" text-anchor="middle">54.6%</text>
+        <text class="c-lbl" x="229" y="232" text-anchor="middle">First version</text>
+
+        <circle class="dot-leak" cx="345" cy="57" r="6"/>
+        <text class="c-val-leak" x="345" y="39" text-anchor="middle">~85%</text>
+        <text class="c-lbl" x="345" y="232" text-anchor="middle">Leak, rejected</text>
+        <text class="c-lbl-leak" x="345" y="246" text-anchor="middle">(read salary from text)</text>
+
+        <circle class="dot-v2" cx="461" cy="66" r="6"/>
+        <text class="c-val" x="461" y="48" text-anchor="middle">79.8%</text>
+        <text class="c-lbl" x="461" y="232" text-anchor="middle">Two-stage model</text>
+
+        <circle class="dot-v3" cx="577" cy="81" r="6"/>
+        <text class="c-val" x="577" y="63" text-anchor="middle">71.4%</text>
+        <text class="c-lbl" x="577" y="232" text-anchor="middle">Unseen employers</text>
+      </svg>
+      <figcaption>
+        Accuracy on held-out data, one point per model version. The dashed branch is a result I
+        rejected as a data leak.
+      </figcaption>
+    </figure>
+
+    <ul class="hl">
+      <li><strong>54.6% to 79.8%</strong> against a 47.8% majority-class baseline, by rebuilding it as a two-stage model: TF-IDF feeding gradient boosting.</li>
+      <li><strong>Rejected an easy 85%.</strong> The model was reading the salary straight out of the posting text. That's a leak, not signal.</li>
+      <li><strong>71.4% on employers it never saw</strong> during training. That's the number that holds up. 57 tests, most of them checking the data rather than the code.</li>
+    </ul>
+
+    <p class="p-meta">
+      <span class="chip">Python</span>
+      <span class="chip">PyTorch</span>
+      <span class="chip">scikit-learn</span>
+      <span class="chip">TF-IDF</span>
+      <span class="chip">gradient boosting</span>
+      <span class="chip">FastAPI</span>
+      <span class="chip">PostgreSQL</span>
+      <span class="chip">Streamlit</span>
+      <span class="chip">pytest</span>
+    </p>
+
+    <div class="card-foot">
+      <details class="story">
+        <summary>
+          <span class="when-closed">Read the full story</span><span class="when-open">Hide the full story</span>
+          <span class="rt" data-readtime></span>
+          <svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6"/></svg>
+        </summary>
+        <div class="story-body prose">
+          <h4>What it is</h4>
+          <p>
+            Predicts salaries from job postings. I built the whole thing: a FastAPI backend,
+            PostgreSQL for storage, and a Streamlit interface so people who don't write code could
+            query it without going through me.
+          </p>
+
+          <h4>The rebuild</h4>
+          <p>
+            My first model got <strong>54.6%</strong>, which sounds fine until you check it against
+            a <strong>47.8% baseline</strong>. I reworked it into a two-stage model, TF-IDF feeding
+            into gradient boosting, and got it to <strong>79.8%</strong>.
+          </p>
+
+          <h4>The number I threw away</h4>
+          <p>
+            Along the way I hit an easy <strong>85%</strong> that turned out to be the model reading
+            salaries straight out of the posting text: a leak, not a real signal, so I identified it
+            and rejected it. To make sure the real number held up, I validated on employers the
+            model had never seen, which came in at <strong>71.4%</strong>. I documented the whole
+            process for both technical and non-technical readers.
+          </p>
+
+          <div class="callout">
+            A higher score isn't automatically a better model. When accuracy jumps for no reason
+            you can explain, the first question is what the model can see that it shouldn't.
+          </div>
+
+          <details class="run-log">
+            <summary>Full run log</summary>
+            <div class="run-log-body">
+              <p class="rt-label">Earlier iteration (4-class)</p>
+              <div class="run-table-wrap"><table class="run-table">
+                <thead><tr><th>Run</th><th>Accuracy</th></tr></thead>
+                <tbody>
+                  <tr><td>Initial, job_category built but never passed to the model</td><td class="acc">46%</td></tr>
+                  <tr><td>Bug fixed + model comparison + tuning</td><td class="acc">49.6%</td></tr>
+                  <tr><td>Target encoding replacing label encoding, + company_name</td><td class="acc">51.8%</td></tr>
+                  <tr><td>Merged "Low (&lt;$50K)" into Mid, 4 classes to 3</td><td class="acc">54.6% test / 53.9% CV</td></tr>
+                </tbody>
+              </table></div>
+
+              <p class="rt-label">3-class, 35,578 rows unless noted</p>
+              <div class="run-table-wrap"><table class="run-table">
+                <thead><tr><th>Run</th><th>Accuracy</th></tr></thead>
+                <tbody>
+                  <tr><td>Majority-class baseline</td><td class="acc">47.81%</td></tr>
+                  <tr><td>Full pipeline, 2,500-row smoke test</td><td class="acc">70.20%</td></tr>
+                  <tr><td>Text-only, 8K subsample, first signal</td><td class="acc">72.00%</td></tr>
+                  <tr class="flag"><td>Text-only, 14K sample, raw postings with the salary string left in &mdash; leak, rejected</td><td class="acc">~85%</td></tr>
+                  <tr><td>Text-only, 14K sample, stripped</td><td class="acc">74.79%</td></tr>
+                  <tr class="flag"><td>Text-only, 14K sample, raw/leaky</td><td class="acc">75.54%</td></tr>
+                  <tr><td>Full stack without text features</td><td class="acc">75.17%</td></tr>
+                  <tr><td>Text-only, OOF folds</td><td class="acc">76.1 / 76.7 / 77.1 / 77.0 / 77.7%</td></tr>
+                  <tr><td>Text-only, held-out test</td><td class="acc">77.77%</td></tr>
+                  <tr class="final"><td>Full stack, final</td><td class="acc">79.75%</td></tr>
+                  <tr><td>5-fold CV, 3 folds run</td><td class="acc">80.34 / 79.40 / 78.61 &rarr; 79.45% &plusmn; 0.71%</td></tr>
+                  <tr><td>Final model, validated on employers unseen during training</td><td class="acc">71.4%</td></tr>
+                </tbody>
+              </table></div>
+            </div>
+          </details>
+
+          <p>There are 57 tests, and most of them check the data rather than the code.</p>
+
+          <button class="collapse-bottom" type="button" data-collapse>Collapse &uarr;</button>
+        </div>
+      </details>
+      <p class="p-links"><a href="https://github.com/RD-1205">Code on GitHub &rarr;</a></p>
+    </div>
+  </article>
+
+  <!-- ---------- Consultation platform ---------- -->
+  <article class="card reveal">
+    <div class="card-head">
+      <h3 class="p-name">Consultation Booking Platform</h3>
+      <span class="p-tag">Full-stack &middot; Team</span>
+    </div>
+    <p class="p-one">Group project: a consulting marketplace with three roles (client, consultant, admin), JWT auth and an approval step for new consultants.</p>
+
+    <figure class="demo">
+      <video src="media/consulting-platform.mp4"
+             poster="media/consulting-platform-poster.jpg"
+             controls playsinline preload="none"
+             aria-label="Screen recording of the consultation booking platform">
+        Your browser does not support embedded video.
+      </video>
+      <figcaption>
+        Press play: role selection, sign-in, booking a consultation, and the Gemini assistant
+        working inside the flow.
+      </figcaption>
+    </figure>
+
+    <ul class="hl">
+      <li><strong>Invalid transitions are rejected.</strong> A booking moves requested, confirmed, paid, completed through state objects, with rejected and cancelled as exits. Anything out of order is refused on the server, not trusted from the client.</li>
+      <li><strong>Payment method chosen at runtime.</strong> Credit card, debit card, PayPal and bank transfer sit behind one interface, and cancellations follow refund rules.</li>
+      <li><strong>The Gemini assistant lives inside the booking flow</strong>, not in a chat window beside it, so the AI works within a process that already has defined rules.</li>
+    </ul>
+
+    <p class="p-meta">
+      <span class="chip">React</span>
+      <span class="chip">Spring Boot</span>
+      <span class="chip">PostgreSQL</span>
+      <span class="chip">Docker</span>
+      <span class="chip">Gemini API</span>
+      <span class="chip">REST</span>
+    </p>
+
+    <div class="card-foot">
+      <details class="story">
+        <summary>
+          <span class="when-closed">Read more</span><span class="when-open">Show less</span>
+          <span class="rt" data-readtime></span>
+          <svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6"/></svg>
+        </summary>
+        <div class="story-body prose">
+          <p>
+            A booking platform for consultations, built as a group project. The appointment
+            lifecycle is modelled as real states, with validation that rejects transitions that
+            shouldn't be possible rather than trusting whatever the client sends.
+          </p>
+          <p>
+            It has a Gemini chatbot built into the booking flow itself, not sitting off to the
+            side as a separate assistant. We wanted the AI to work inside a process that already
+            had defined rules.
+          </p>
+        </div>
+      </details>
+      <p class="p-links"><a href="https://github.com/RD-1205">Code on GitHub &rarr;</a></p>
+    </div>
+  </article>
+
+  <!-- ---------- Chess engine ---------- -->
+  <article class="card reveal">
+    <div class="card-head">
+      <h3 class="p-name">Full-Stack Chess Engine</h3>
+      <span class="p-tag">Java &middot; Algorithms</span>
+    </div>
+    <p class="p-one">A chess engine with the AI and all the rule checking on the server.</p>
+
+    <ul class="hl">
+      <li><strong>The edge cases are the project.</strong> Castling, en passant, promotion, and check, checkmate and stalemate detection. Those are where a lot of hobby engines quietly break, so getting them right was most of the work.</li>
+      <li><strong>Minimax with alpha-beta pruning</strong> searching three moves deep, replacing an earlier random-move AI, running server-side behind a REST API.</li>
+    </ul>
+
+    <p class="p-meta">
+      <span class="chip">Java</span>
+      <span class="chip">Spring Boot</span>
+      <span class="chip">REST</span>
+      <span class="chip">JavaScript</span>
+    </p>
+
+    <div class="card-foot">
+      <span></span>
+      <p class="p-links"><a href="https://github.com/RD-1205">Code on GitHub &rarr;</a></p>
+    </div>
+  </article>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section id="skills" class="reveal">
+  <span class="eyebrow">Skills</span>
+  <h2>What I work with</h2>
+  <p class="section-sub">Ordered roughly by how much I've actually built with each, strongest first.</p>
+
+  <div class="sk-grid">
+    <div class="sk-group">
+      <h3>Languages</h3>
+      <div class="sk-row"><span class="sk-name">Java</span><span class="meter"><i class="l3"></i></span></div>
+      <div class="sk-row"><span class="sk-name">Python</span><span class="meter"><i class="l3"></i></span></div>
+      <div class="sk-row"><span class="sk-name">SQL</span><span class="meter"><i class="l3"></i></span></div>
+      <div class="sk-row"><span class="sk-name">JavaScript</span><span class="meter"><i class="l2"></i></span></div>
+    </div>
+
+    <div class="sk-group">
+      <h3>Testing &amp; data quality</h3>
+      <div class="sk-row"><span class="sk-name">pytest</span><span class="meter"><i class="l3"></i></span></div>
+      <div class="sk-row"><span class="sk-name">Dataset validation</span><span class="meter"><i class="l3"></i></span></div>
+      <div class="sk-row"><span class="sk-name">Schema design</span><span class="meter"><i class="l3"></i></span></div>
+      <div class="sk-row"><span class="sk-name">Data leakage detection</span><span class="meter"><i class="l3"></i></span></div>
+      <div class="sk-row"><span class="sk-name">Train/validation design</span><span class="meter"><i class="l3"></i></span></div>
+    </div>
+
+    <div class="sk-group">
+      <h3>Backend, APIs &amp; infra</h3>
+      <div class="sk-row"><span class="sk-name">Spring Boot</span><span class="meter"><i class="l3"></i></span></div>
+      <div class="sk-row"><span class="sk-name">REST API design</span><span class="meter"><i class="l3"></i></span></div>
+      <div class="sk-row"><span class="sk-name">PostgreSQL</span><span class="meter"><i class="l3"></i></span></div>
+      <div class="sk-row"><span class="sk-name">FastAPI</span><span class="meter"><i class="l3"></i></span></div>
+      <div class="sk-row"><span class="sk-name">SQLite</span><span class="meter"><i class="l3"></i></span></div>
+      <div class="sk-row"><span class="sk-name">Git</span><span class="meter"><i class="l3"></i></span></div>
+      <div class="sk-row"><span class="sk-name">Jinja2, HTMX</span><span class="meter"><i class="l2"></i></span></div>
+      <div class="sk-row"><span class="sk-name">Docker</span><span class="meter"><i class="l2"></i></span></div>
+      <div class="sk-row"><span class="sk-name">GitHub Actions</span><span class="meter"><i class="l2"></i></span></div>
+      <div class="sk-row"><span class="sk-name">React</span><span class="meter"><i class="l2"></i></span></div>
+      <div class="sk-row"><span class="sk-name">GCP, AWS</span><span class="meter"><i class="l1"></i></span></div>
+    </div>
+
+    <div class="sk-group">
+      <h3>ML &amp; data</h3>
+      <div class="sk-row"><span class="sk-name">pandas, NumPy</span><span class="meter"><i class="l3"></i></span></div>
+      <div class="sk-row"><span class="sk-name">scikit-learn</span><span class="meter"><i class="l3"></i></span></div>
+      <div class="sk-row"><span class="sk-name">Feature engineering</span><span class="meter"><i class="l3"></i></span></div>
+      <div class="sk-row"><span class="sk-name">LightGBM, gradient boosting</span><span class="meter"><i class="l3"></i></span></div>
+      <div class="sk-row"><span class="sk-name">Model evaluation</span><span class="meter"><i class="l3"></i></span></div>
+      <div class="sk-row"><span class="sk-name">ETL and data pipelines</span><span class="meter"><i class="l3"></i></span></div>
+      <div class="sk-row"><span class="sk-name">PyTorch</span><span class="meter"><i class="l2"></i></span></div>
+      <div class="sk-row"><span class="sk-name">TF-IDF, regression</span><span class="meter"><i class="l2"></i></span></div>
+      <div class="sk-row"><span class="sk-name">Plotly, Streamlit</span><span class="meter"><i class="l2"></i></span></div>
+    </div>
   </div>
 
-</div>
+  <div class="legend">
+    <span><i class="meter"><i class="l3"></i></i>Built and shipped with it</span>
+    <span><i class="meter"><i class="l2"></i></i>Working knowledge</span>
+    <span><i class="meter"><i class="l1"></i></i>Some exposure</span>
+  </div>
+</section>
 
-<h2 id="contact">Contact</h2>
+<!-- ================= EXPERIENCE ================= -->
+<section id="experience" class="reveal">
+  <span class="eyebrow">Experience</span>
+  <h2>Where I've worked</h2>
+  <p class="section-sub">Not software roles, but the same habit: notice what keeps going wrong and fix the process, not just the instance.</p>
 
-<dl class="contact">
-  <dt>Email</dt>
-  <dd><a href="mailto:rudraarora0905@gmail.com">rudraarora0905@gmail.com</a></dd>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-top"><h3>Study Space Assistant</h3><span class="tl-when">May 2026 – present</span></div>
+      <p class="tl-org">York University Libraries</p>
+      <ul>
+        <li>Support day-to-day operations across 5 campus locations, including shipping logistics and moving resources between facilities.</li>
+        <li>Coordinate between staff and building users. Where an issue keeps coming back, I escalate it instead of handling the same thing repeatedly.</li>
+      </ul>
+    </div>
 
-  <dt>GitHub</dt>
-  <dd><a href="https://github.com/RD-1205">github.com/RD-1205</a></dd>
+    <div class="tl-item">
+      <div class="tl-top"><h3>Student Success Mentor Lead</h3><span class="tl-when">Fall 2024 – present</span></div>
+      <p class="tl-org">York University Libraries</p>
+      <ul>
+        <li>Lead a team of 5 mentors across 3 campuses and standardised how scheduling works between them.</li>
+        <li>Standardised cross-platform content scheduling, which contributed to a <strong>30% increase</strong> in audience growth.</li>
+        <li>Plan and run 2 multi-campus events a month. Event sign-ups went up <strong>40%</strong> after we changed how we promoted them.</li>
+        <li>Handle WordPress updates and posting across Instagram, Twitter and YouTube, and track engagement to decide what to do differently.</li>
+      </ul>
+    </div>
 
-  <dt>LinkedIn</dt>
-  <dd><a href="https://www.linkedin.com/in/rudra-arora-689143316/">linkedin.com/in/rudra-arora</a></dd>
+    <div class="tl-item">
+      <div class="tl-top"><h3>BSc Computer Science</h3><span class="tl-when">Winter 2024 – present</span></div>
+      <p class="tl-org">York University, Toronto</p>
+      <p>Currently in third year.</p>
+    </div>
+  </div>
+</section>
 
-  <dt>RESUME</dt>
-  <dd><a href="resume.pdf?v=2026-09">RESUME (PDF)</a></dd>
-
-  <dt>Location</dt>
-  <dd>Toronto, ON, Canada</dd>
-</dl>
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="reveal">
+  <div class="contact-card">
+    <span class="eyebrow">Contact</span>
+    <h2>Let's talk.</h2>
+    <p class="section-sub">Hiring for a software or ML co-op, or want to dig into one of these projects? I'd like to hear from you.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="mailto:rudraarora0905@gmail.com">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="1.5"/><path d="m2 4 6 5 6-5"/></svg>
+        rudraarora0905@gmail.com
+      </a>
+      <a class="btn" href="https://www.linkedin.com/in/rudra-arora-689143316/">LinkedIn</a>
+      <a class="btn" href="https://github.com/RD-1205">GitHub</a>
+      <a class="btn" href="resume.pdf?v=2026-11">Resume (PDF)</a>
+    </div>
+    <p class="contact-meta">Based in Toronto, ON, Canada</p>
+  </div>
+</section>
 
 <footer>
-  Last updated August 2026.
+  <span>&copy; 2026 Rudra Arora</span>
+  <span>Last updated November 2026</span>
 </footer>
 
+</main>
+
 <script>
+  document.documentElement.classList.add("js");
+
   // Videos never autoplay. When one starts, pause any other so audio doesn't overlap.
   // "play" doesn't bubble, so listen in the capture phase.
   document.addEventListener("play", function (e) {
@@ -1201,11 +1512,67 @@
     });
   }, true);
 
+  // Read-time labels are computed from the actual text so they can't drift
+  // out of date when a write-up is edited.
+  document.querySelectorAll(".story").forEach(function (d) {
+    var body = d.querySelector(".story-body");
+    var label = d.querySelector("[data-readtime]");
+    if (!body || !label) return;
+    var words = body.textContent.trim().split(/\s+/).length;
+    var mins = Math.max(1, Math.round(words / 230));
+    label.textContent = "· " + mins + " min read";
+  });
+
+  // The bottom "Collapse" button closes the story and puts the reader back at
+  // the card, instead of leaving them stranded far below it.
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-collapse]");
+    if (!btn) return;
+    var d = btn.closest("details");
+    var card = btn.closest(".card");
+    d.open = false;
+    if (card) card.scrollIntoView({ block: "start" });
+  });
+
+  // Reading progress bar.
+  var bar = document.querySelector(".progress");
+  function onScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.transform = "scaleX(" + (max > 0 ? h.scrollTop / max : 0) + ")";
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  // Fade sections in as they arrive, and highlight the matching nav link.
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+
+    var links = {};
+    document.querySelectorAll(".nav-links a").forEach(function (a) { links[a.getAttribute("href").slice(1)] = a; });
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        Object.keys(links).forEach(function (k) { links[k].classList.toggle("is-active", k === en.target.id); });
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    Object.keys(links).forEach(function (id) {
+      var s = document.getElementById(id);
+      if (s) spy.observe(s);
+    });
+  } else {
+    document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("is-in"); });
+  }
+
   // The run-tables scroll horizontally on narrow screens with no visible
   // scrollbar, so text just looked cut off with no hint there was more.
-  // Mark only the wraps that actually overflow, and only while they still
-  // do -- a <details> that starts closed reports 0 width until opened, and
-  // rotating the phone changes what fits.
+  // Mark only the wraps that actually overflow -- a <details> that starts
+  // closed reports 0 width until opened, and rotating the phone changes what fits.
   function markScrollableTables() {
     document.querySelectorAll(".run-table-wrap").forEach(function (el) {
       var scrollable = el.scrollWidth > el.clientWidth + 1;
@@ -1224,7 +1591,7 @@
   }
   window.addEventListener("resize", markScrollableTables);
   document.addEventListener("toggle", function (e) {
-    if (e.target instanceof HTMLDetailsElement) markScrollableTables();
+    if (e.target instanceof HTMLDetailsElement) setTimeout(markScrollableTables, 420);
   }, true);
   markScrollableTables();
 </script>
