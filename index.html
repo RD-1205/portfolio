@@ -856,7 +856,7 @@
   </div>
 
   <div class="stats" role="list">
-    <div class="stat" role="listitem"><b>3.7M</b><span>financial facts ingested from public filings</span></div>
+    <div class="stat" role="listitem"><b>5.2M</b><span>financial facts ingested from public filings</span></div>
     <div class="stat" role="listitem"><b>79.8%</b><span>salary model accuracy, up from 54.6%</span></div>
     <div class="stat" role="listitem"><b>3</b><span>wrong numbers caught that looked completely right</span></div>
     <div class="stat" role="listitem"><b>250+</b><span>tests across my two main projects</span></div>
@@ -906,32 +906,35 @@
       <h3 class="p-name">Financial Filings Data Platform</h3>
       <span class="p-tag featured">Featured</span>
     </div>
-    <p class="p-one">A stock screener built on public SEC filings that can answer what a filter would have returned on <em>any past date</em>, without peeking at numbers revised later.</p>
+    <p class="p-one">A US stock research site built straight from SEC filings, with a screener that can answer what a filter would have returned on <em>any past date</em>, without peeking at numbers revised later.</p>
 
     <div class="kpis">
-      <div class="kpi"><b>818</b><span>companies, 3.7M facts</span></div>
+      <div class="kpi"><b>1,136</b><span>companies, 5.2M facts</span></div>
       <div class="kpi warn"><b>~7%</b><span>silent error found and fixed</span></div>
-      <div class="kpi"><b>199</b><span>tests passing</span></div>
+      <div class="kpi"><b>260</b><span>tests passing</span></div>
     </div>
 
     <figure class="demo">
-      <video src="media/filings-platform.mp4"
-             poster="media/filings-platform-poster.jpg"
+      <video src="media/us-screener.mp4"
+             poster="media/us-screener-poster.jpg"
              controls playsinline preload="none"
-             aria-label="Screen recording of the filings screener">
+             aria-label="Screen recording of the US stock screener">
         Your browser does not support embedded video.
       </video>
       <figcaption>
-        Press play: filter builder, results table, and an as-of date query returning only the
-        figures on file that day.
+        Press play: the home page (market mood, heatmap, movers, today's earnings), then
+        company pages: an earnings result with its estimate-vs-actual history, analysts' calls,
+        news and shareholding.
       </figcaption>
     </figure>
 
     <ul class="hl">
       <li><strong>Point-in-time queries.</strong> Every datapoint keeps its filing date, so a 2019 query returns only what was on file that day, not figures revised years later.</li>
       <li><strong>Caught a silent 7% error.</strong> No fourth quarter is ever filed, so summing the last four rows left every trailing-twelve-month figure about 7% low. Nothing crashed; the numbers just looked reasonable.</li>
-      <li><strong>Detects stock splits from its own history</strong>, with no external data source: 113 events across 108 companies, including Apple, Amazon, Nvidia and Tesla.</li>
-      <li><strong>Keeps itself current.</strong> Prices for 824 tickers refresh nightly and on every start-up, and the derived ratios rebuild straight after, so a page never shows a stale price next to a fresh one.</li>
+      <li><strong>Detects stock splits from its own history</strong>, with no external data source: 175 events across 165 companies, including Apple, Amazon, Nvidia and Tesla.</li>
+      <li><strong>Revenue by product and by region</strong> for 994 companies, read from the segment tables inside each annual report.</li>
+      <li><strong>Remembers what free data forgets.</strong> The free earnings calendar only looks back a month, so every report's estimate and actual is saved as it comes out. Revenue beat/miss history builds up a quarter at a time instead of disappearing.</li>
+      <li><strong>Keeps itself current.</strong> Prices for all 1,136 companies refresh nightly and on every start-up, the ratios rebuild straight after, and live quotes tick every minute, switching to "Market closed" outside NYSE hours and holidays.</li>
     </ul>
 
     <p class="p-meta">
@@ -1058,7 +1061,7 @@
                   <tr><td>Filing date is weeks after the period it covers</td><td class="acc">Historical queries see the future</td></tr>
                   <tr><td>Balance sheet and income statement use different period types</td><td class="acc">Ratios silently drop to null</td></tr>
                   <tr class="flag"><td>Per-share figures restate retroactively on a stock split</td><td class="acc">Series splices two bases</td></tr>
-                  <tr class="final"><td>All handled and covered by tests</td><td class="acc">199 passing</td></tr>
+                  <tr class="final"><td>All handled and covered by tests</td><td class="acc">260 passing</td></tr>
                 </tbody>
               </table></div>
 
@@ -1083,7 +1086,7 @@
           <p>
             I built it first against a synthetic corpus &mdash; six fake companies, each designed to
             break one specific thing &mdash; then ran it on real filings. It now holds
-            <strong>3.7 million facts across 818 companies</strong>. The field-name mapping resolved
+            <strong>5.2 million facts across 1,136 companies</strong>. The field-name mapping resolved
             net income, total assets and equity for <strong>96%</strong> of them, and revenue for
             <strong>89%</strong>. Apple's 2021 revenue came out at $365.82B against $365.82B in the
             actual filing.
@@ -1104,7 +1107,7 @@
             The fix fell out of a decision I'd made much earlier for a different reason. Because I
             keep <em>every</em> published version of every figure rather than overwriting, the same
             year restated across two reports differs by exactly the split ratio. That let me detect
-            <strong>113 split events across 108 companies</strong> from data I already had. The
+            <strong>175 split events across 165 companies</strong> from data I already had. The
             well-known ones match public split history &mdash; Apple 7:1 and 4:1, Amazon 20:1,
             Nvidia 4:1 and 10:1, Tesla 5:1 and 3:1. Keeping history instead of overwriting it paid
             for itself twice.
@@ -1116,8 +1119,10 @@
             "fresh" has more than one layer. At one point a company page showed a market cap and P/E
             computed from a price weeks out of date, because the ratio table was only rebuilt by
             hand. Now every start-up and a nightly job run one ordered refresh: pull new prices for
-            all <strong>824 tickers</strong>, rebuild the ratio snapshot, then recompute the market
-            mood gauge. Price charts gained live 1-day and 5-day views from intraday bars.
+            all <strong>1,136 companies</strong>, check the SEC for new filings, rebuild the ratio
+            snapshot, then recompute the market mood gauge. Price charts gained live 1-day and 5-day
+            views from intraday bars, and the live quote says "Market closed" outside trading hours,
+            using an NYSE holiday calendar the code computes, including Good Friday from the date of Easter.
           </p>
           <p>
             The mood gauge is labelled as partial on purpose: it computes 3 of the 7 usual
@@ -1125,10 +1130,25 @@
             numbers I don't have.
           </p>
 
+          <h4>Data that disappears</h4>
+          <p>
+            The Earnings tab shows every quarter's estimate against the actual result. For earnings
+            per share that history is easy to get. For revenue it isn't: past revenue consensus isn't
+            published free anywhere, and the free earnings calendar only looks back about a month.
+            Anything older is simply gone. So the daily refresh now saves every report while it's
+            still in that window, <strong>364 in the first run</strong>, and the revenue chart scores
+            each quarter against the consensus kept at the time. It's the same idea as the filing
+            dates: if a number will be lost later, keep it the day you see it.
+          </p>
+          <p>
+            Each past report also links straight to that quarter in the financial statements, so
+            the earnings page doesn't repeat figures the site already shows.
+          </p>
+
           <button class="collapse-bottom" type="button" data-collapse>Collapse &uarr;</button>
         </div>
       </details>
-      <p class="p-links"><a href="https://github.com/RD-1205">Code on GitHub &rarr;</a></p>
+      <p class="p-links"><a href="https://github.com/RD-1205/stock-screener">Code on GitHub &rarr;</a></p>
     </div>
   </article>
 
