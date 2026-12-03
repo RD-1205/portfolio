@@ -395,6 +395,23 @@
 
   .p-meta { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 1.3rem; }
 
+  /* What a project does, one feature per row: text left, a small screenshot right. */
+  .feats { display: grid; gap: 1.6rem; margin: 1.8rem 0 1.6rem; }
+  .feat { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 290px); gap: 1.4rem; align-items: center; }
+  .feat h4, .sub-label { font-size: 1rem; font-weight: 600; color: var(--text-hi); margin: 0 0 .35rem; }
+  .feat p { margin: 0; font-size: .93rem; max-width: 36em; }
+  .feat .mono-inline { font-size: .82rem; }
+  .shot { display: block; }
+  .shot img {
+    display: block; width: 100%; height: auto;
+    border: 1px solid var(--border); border-radius: 8px;
+    box-shadow: 0 14px 30px -18px rgba(0, 0, 0, .9);
+    transition: border-color .2s, transform .2s;
+  }
+  .shot:hover img, .shot:focus-visible img { border-color: rgba(74, 222, 128, .55); transform: translateY(-2px); }
+  .sub-label { margin-top: .4rem; }
+  .sub-label + .hl { margin-top: .8rem; }
+
   .chip {
     display: inline-flex;
     align-items: center;
@@ -787,6 +804,7 @@
     section { padding-top: 3.5rem; }
     h2 { font-size: 1.5rem; }
     .card { padding: 1.4rem 1.1rem 1.2rem; }
+    .feat { grid-template-columns: 1fr; gap: .8rem; }
     .card-head { flex-direction: column-reverse; gap: .5rem; }
     .kpis { gap: .5rem; }
     .kpi { padding-left: .55rem; }
@@ -903,13 +921,13 @@
   <!-- ---------- Filings platform ---------- -->
   <article class="card reveal">
     <div class="card-head">
-      <h3 class="p-name">Financial Filings Data Platform</h3>
+      <h3 class="p-name">US Stock Screener</h3>
       <span class="p-tag featured">Featured</span>
     </div>
-    <p class="p-one">A US stock research site built straight from SEC filings, with a screener that can answer what a filter would have returned on <em>any past date</em>, without peeking at numbers revised later.</p>
+    <p class="p-one">A stock research site for 1,136 US companies, built from raw SEC filings: a screener, a live market map, ten years of financials, and every company's earnings and analyst calls.</p>
 
     <div class="kpis">
-      <div class="kpi"><b>1,136</b><span>companies, 5.2M facts</span></div>
+      <div class="kpi"><b>1,136</b><span>companies, 5.2M facts parsed from filings</span></div>
       <div class="kpi warn"><b>~7%</b><span>silent error found and fixed</span></div>
       <div class="kpi"><b>260</b><span>tests passing</span></div>
     </div>
@@ -928,13 +946,78 @@
       </figcaption>
     </figure>
 
+    <div class="feats">
+      <div class="feat">
+        <div>
+          <h4>Screens</h4>
+          <p>Click filter chips or type the query yourself:
+            <span class="mono-inline">roe &gt; 15 and pe &lt; 25 and debt_to_equity &lt; 1</span>.
+            Results update as you go, with seven ready-made screens, five column views and CSV export.
+            Every figure keeps the date it was filed, so a screen can be replayed as of a past date
+            using only what was on file then.</p>
+        </div>
+        <a class="shot" href="media/screener-screener.jpg" target="_blank" rel="noopener">
+          <img src="media/screener-screener.jpg" width="1200" height="832" loading="lazy"
+               alt="Screener with filter chips for P/E, ROE and debt to equity, and 166 matching companies ranked by market cap"></a>
+      </div>
+
+      <div class="feat">
+        <div>
+          <h4>Market map</h4>
+          <p>The S&amp;P 500, Nasdaq-100 and Dow 30 as heatmaps: grouped by sector, sized by market
+            cap, coloured by the day's move. Around it sit a live ticker tape, the day's movers,
+            today's earnings, and a market mood gauge computed from my own price data.</p>
+        </div>
+        <a class="shot" href="media/screener-heatmap.jpg" target="_blank" rel="noopener">
+          <img src="media/screener-heatmap.jpg" width="1200" height="684" loading="lazy"
+               alt="S&amp;P 500 heatmap grouped by sector, each company sized by market cap and coloured green or red by its daily move"></a>
+      </div>
+
+      <div class="feat">
+        <div>
+          <h4>Company financials</h4>
+          <p>Ten years of key stats, income, balance sheet, cash flow and ratios, annual or
+            quarterly, with growth under every figure. Revenue opens up into product and region
+            lines for 994 companies, read from the segment tables in each annual report, and every
+            number lists the filing tag it came from.</p>
+        </div>
+        <a class="shot" href="media/screener-financials.jpg" target="_blank" rel="noopener">
+          <img src="media/screener-financials.jpg" width="1200" height="678" loading="lazy"
+               alt="Apple's key stats table from 2017 to 2026: revenue, net income, EPS, free cash flow, margins and ROE, with year-on-year growth under each figure"></a>
+      </div>
+
+      <div class="feat">
+        <div>
+          <h4>Analysis</h4>
+          <p>Every analyst firm's latest price target plotted on one scale against today's price,
+            the consensus month by month, upgrades and downgrades, each firm's call in a table, and
+            the closest peers by industry.</p>
+        </div>
+        <a class="shot" href="media/screener-analysis.jpg" target="_blank" rel="noopener">
+          <img src="media/screener-analysis.jpg" width="1200" height="730" loading="lazy"
+               alt="Nvidia's analyst price targets plotted against the current price, with monthly consensus bars and a count of buy, hold and sell calls"></a>
+      </div>
+
+      <div class="feat">
+        <div>
+          <h4>Earnings</h4>
+          <p>The latest result against estimates, the stock's move the next day, the press release
+            and the news about it, and the date of the next report. Five years of beat/miss history,
+            and every past report opens that quarter in the financials. Past revenue estimates
+            aren't free anywhere, so the site saves them as each report comes out.</p>
+        </div>
+        <a class="shot" href="media/screener-earnings.jpg" target="_blank" rel="noopener">
+          <img src="media/screener-earnings.jpg" width="1200" height="780" loading="lazy"
+               alt="Nvidia's latest earnings: EPS and revenue against estimates, the next report date, and five years of EPS estimate versus actual"></a>
+      </div>
+    </div>
+
+    <h4 class="sub-label">Under the hood</h4>
     <ul class="hl">
-      <li><strong>Point-in-time queries.</strong> Every datapoint keeps its filing date, so a 2019 query returns only what was on file that day, not figures revised years later.</li>
+      <li><strong>Point-in-time data.</strong> Nothing is overwritten. Every figure keeps each version that was filed, so history can't rewrite itself.</li>
       <li><strong>Caught a silent 7% error.</strong> No fourth quarter is ever filed, so summing the last four rows left every trailing-twelve-month figure about 7% low. Nothing crashed; the numbers just looked reasonable.</li>
-      <li><strong>Detects stock splits from its own history</strong>, with no external data source: 175 events across 165 companies, including Apple, Amazon, Nvidia and Tesla.</li>
-      <li><strong>Revenue by product and by region</strong> for 994 companies, read from the segment tables inside each annual report.</li>
-      <li><strong>Remembers what free data forgets.</strong> The free earnings calendar only looks back a month, so every report's estimate and actual is saved as it comes out. Revenue beat/miss history builds up a quarter at a time instead of disappearing.</li>
-      <li><strong>Keeps itself current.</strong> Prices for all 1,136 companies refresh nightly and on every start-up, the ratios rebuild straight after, and live quotes tick every minute, switching to "Market closed" outside NYSE hours and holidays.</li>
+      <li><strong>Finds stock splits in its own data</strong>: 175 of them across 165 companies, including Apple, Amazon, Nvidia and Tesla, with no outside source.</li>
+      <li><strong>Keeps itself current.</strong> A nightly job and every start-up pull new prices, check the SEC for new filings and rebuild the ratios; quotes update every minute and say "Market closed" outside NYSE hours.</li>
     </ul>
 
     <p class="p-meta">
