@@ -449,7 +449,8 @@
   figure { margin: 1.4rem 0 1.2rem; }
   figure svg { width: 100%; height: auto; display: block; }
 
-  .demo { margin: 0 0 1.4rem; }
+  /* Linkable (#screener-demo from the resume): land below the fixed nav. */
+  .demo { margin: 0 0 1.4rem; scroll-margin-top: 5rem; }
 
   /* Poster is 1280x794; reserving the ratio stops the page jumping when it loads. */
   .demo video {
@@ -932,7 +933,7 @@
       <div class="kpi"><b>260</b><span>tests passing</span></div>
     </div>
 
-    <figure class="demo">
+    <figure class="demo" id="screener-demo">
       <video src="media/us-screener.mp4"
              poster="media/us-screener-poster.jpg"
              controls playsinline preload="none"
